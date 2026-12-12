@@ -1,0 +1,24 @@
+rolemd (Open Role Specification v1.0)
+Copyright 2026 rolemd Contributors
+
+This repository uses a dual-license model:
+- Code, schemas, CLI, and CI workflows: Apache License 2.0 (LICENSE-CODE)
+- Role Markdown, overlays, and disclaimers: CC BY 4.0 (LICENSE-CONTENT)
+
+Upstream International Taxonomy & Reference Attributions:
+1. ISCO-08 (International Standard Classification of Occupations 2008)
+   Source: International Labour Organization (ILO)
+   Reference: https://www.ilo.org/publications/international-standard-classification-occupations-2008-isco-08-structure
+
+2. ISIC Rev. 5 (International Standard Industrial Classification of All Economic Activities, Rev. 5)
+   Source: United Nations Statistics Division (UNSD)
+   Reference: https://unstats.un.org/unsd/classifications/Econ/isic
+
+3. ESCO (European Skills, Competences, Qualifications and Occupations)
+   Source: European Commission (CC BY 4.0, Commission Decision 2011/833/EU)
+   Reference: https://esco.ec.europa.eu/
+
+4. O*NET(R) 31.0 Database
+   Source: U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), CC BY 4.0.
+   Modifications may be made when mapping occupation descriptors into ROLE.md format.
+   Reference: https://www.onetcenter.org/

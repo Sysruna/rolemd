@@ -1,0 +1,33 @@
+{
+  "standard": "ISCO-08",
+  "authority": "International Labour Organization (ILO)",
+  "major_groups": {
+    "1": "Managers",
+    "2": "Professionals",
+    "3": "Technicians and Associate Professionals",
+    "4": "Clerical Support Workers",
+    "5": "Services and Sales Workers",
+    "6": "Skilled Agricultural, Forestry and Fishery Workers",
+    "7": "Craft and Related Trades Workers",
+    "8": "Plant and Machine Operators and Assemblers",
+    "9": "Elementary Occupations",
+    "0": "Armed Forces Occupations"
+  },
+  "unit_groups": {
+    "1120": "Managing Directors and Chief Executives",
+    "1211": "Finance Managers",
+    "1212": "Human Resource Managers",
+    "1221": "Sales and Marketing Managers",
+    "1330": "Information and Communications Technology Services Managers",
+    "2166": "Graphic and Multimedia Designers",
+    "2211": "Generalist Medical Practitioners",
+    "2411": "Accountants",
+    "2421": "Management and Organization Analysts",
+    "2511": "Systems Analysts",
+    "2512": "Software Developers",
+    "2521": "Database Designers and Administrators",
+    "2529": "Database and Network Professionals Not Elsewhere Classified",
+    "2611": "Lawyers",
+    "3512": "Information and Communications Technology User Support Technicians"
+  }
+}

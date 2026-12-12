@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rolemd.dev/spec/v1/overlay.schema.json",
+  "title": "ROLE.md Overlay Frontmatter Schema v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "name",
+    "overlay_id",
+    "version",
+    "description",
+    "applies_to",
+    "taxonomy",
+    "risk_tier_min",
+    "autonomy_level_max",
+    "policies",
+    "regulatory_tags",
+    "disclaimers_required",
+    "compliance_review",
+    "license"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "enum": [
+        "industry_overlay",
+        "jurisdiction_overlay"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "overlay_id": {
+      "type": "string",
+      "pattern": "^urn:rolemd:(industry|jurisdiction):.+"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1024
+    },
+    "applies_to": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "isco_majors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "role_slugs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "isic_rev5": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isic_division": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "jurisdiction": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "risk_tier_min": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "autonomy_level_max": {
+      "enum": [
+        "autonomous",
+        "hotl",
+        "hitl_pre_approval",
+        "prohibited_direct_practice"
+      ]
+    },
+    "policies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "forbid_add",
+        "hitl_gates_add"
+      ],
+      "properties": {
+        "permit_restrict": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forbid_add": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hitl_gates_add": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "regulatory_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "disclaimers_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "compliance_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "last_reviewed",
+        "review_due_at",
+        "statute_refs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "peer_reviewed",
+            "licensed_verified"
+          ]
+        },
+        "last_reviewed": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "review_due_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "statute_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "license": {
+      "const": "CC-BY-4.0"
+    }
+  }
+}

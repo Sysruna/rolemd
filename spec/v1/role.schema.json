@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rolemd.dev/spec/v1/role.schema.json",
+  "title": "ROLE.md Base Role Frontmatter Schema v1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kind",
+    "name",
+    "role_id",
+    "version",
+    "description",
+    "taxonomy",
+    "org_layer",
+    "risk_tier",
+    "autonomy_level",
+    "regulated_profession",
+    "capabilities_required",
+    "policies",
+    "regulatory_tags",
+    "disclaimers_required",
+    "compliance_review",
+    "license"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "base_role"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "role_id": {
+      "type": "string",
+      "pattern": "^urn:rolemd:global:[0-9]{4}:[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 1024
+    },
+    "emerging_role": {
+      "type": "boolean"
+    },
+    "taxonomy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "isco_08",
+        "jurisdiction"
+      ],
+      "properties": {
+        "isco_08": {
+          "type": "string",
+          "pattern": "^[0-9]{4}$"
+        },
+        "isco_28_candidate": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "esco_uri": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "onet_soc": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "wikidata_qid": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "isic_rev5": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "jurisdiction": {
+          "const": "global"
+        }
+      }
+    },
+    "org_layer": {
+      "enum": [
+        "executive",
+        "department",
+        "practitioner",
+        "specialist",
+        "oversight"
+      ]
+    },
+    "risk_tier": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "autonomy_level": {
+      "enum": [
+        "autonomous",
+        "hotl",
+        "hitl_pre_approval",
+        "prohibited_direct_practice"
+      ]
+    },
+    "regulated_profession": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "is_regulated",
+        "license_required",
+        "title_guardrail"
+      ],
+      "properties": {
+        "is_regulated": {
+          "type": "boolean"
+        },
+        "license_required": {
+          "type": "boolean"
+        },
+        "title_guardrail": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "capabilities_required": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$"
+      }
+    },
+    "policies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "permit",
+        "forbid",
+        "hitl_gates"
+      ],
+      "properties": {
+        "permit": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "forbid": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "hitl_gates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "regulatory_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "disclaimers_required": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "compliance_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "last_reviewed",
+        "review_due_at",
+        "statute_refs"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "draft",
+            "peer_reviewed",
+            "licensed_verified"
+          ]
+        },
+        "last_reviewed": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "review_due_at": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "statute_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "license": {
+      "const": "CC-BY-4.0"
+    }
+  }
+}
