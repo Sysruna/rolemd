@@ -20,7 +20,7 @@ While the agentic ecosystem already has open standards for tool connectivity (`M
 4. **Zero-Trust Supply Chain**: Every PR passes hidden-character/Unicode Tag (`U+E0000-U+E007F`), BiDi, HTML comment, and external Markdown image blocking, JSON Schema validation, monotonic merge checks, and native GitHub Actions DCO (`git commit -s`).
 5. **Dual License**: Code, schemas, and tooling are **Apache-2.0**; role and overlay Markdown content is **CC-BY-4.0**.
 
-## Seed Catalog (v0.2.0-alpha, 30 Artifacts)
+## Seed Catalog (v0.2.0-alpha, 31 Artifacts)
 
 - **16 Base Roles** covering all 5 organizational layers (`executive`, `department`, `practitioner`, `specialist`, `oversight`) and all 4 risk tiers (`low`, `medium`, `high`, `critical`).
 - **4 Industry Overlays** (ISIC Rev. 5): Section `G`/Division `47` (Retail store operations, POS & procurement), Section `K` (Software/IT/Computing), Section `L` (Finance/Fintech/Insurance), Section `R` (Human Health/Healthcare).
