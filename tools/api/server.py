@@ -39,11 +39,16 @@ def load_catalog():
         if jur:
             jurisdictions[jur.upper()] = {"path": of, "fm": fm}
 
-    return roles, industries, jurisdictions
+    operations = {}
+    for of in sorted((REPO_ROOT / "overlays" / "operations").rglob("*.overlay.md")):
+        fm, _ = parse_md_with_frontmatter(of)
+        operations[fm["name"]] = {"path": of, "fm": fm}
+
+    return roles, industries, jurisdictions, operations
 
 
-ROLES, INDUSTRIES, JURISDICTIONS = load_catalog()
-RELEASE_TAG = "v0.1.0-alpha"
+ROLES, INDUSTRIES, JURISDICTIONS, OPERATIONS = load_catalog()
+RELEASE_TAG = "v0.2.0-alpha"
 
 
 class RoleMDHandler(BaseHTTPRequestHandler):
@@ -104,7 +109,7 @@ class RoleMDHandler(BaseHTTPRequestHandler):
             kind_f = qs.get("kind", [None])[0]
             seen = set()
             items = []
-            for src in (INDUSTRIES, JURISDICTIONS):
+            for src in (INDUSTRIES, JURISDICTIONS, OPERATIONS):
                 for entry in src.values():
                     fm = entry["fm"]
                     if fm["overlay_id"] in seen:
@@ -113,6 +118,8 @@ class RoleMDHandler(BaseHTTPRequestHandler):
                     if kind_f == "industry" and fm["kind"] != "industry_overlay":
                         continue
                     if kind_f == "jurisdiction" and fm["kind"] != "jurisdiction_overlay":
+                        continue
+                    if kind_f == "operations" and fm["kind"] != "operations_overlay":
                         continue
                     items.append(
                         {
@@ -160,6 +167,22 @@ class RoleMDHandler(BaseHTTPRequestHandler):
                 return self._send_json(400, {"ok": False, "error": "unknown_jurisdiction"})
             jur_path = jur_entry["path"]
 
+        ops_key = req_body.get("operations")
+        if ops_key is None:
+            ops_keys = []
+        elif isinstance(ops_key, str):
+            ops_keys = [ops_key]
+        elif isinstance(ops_key, list):
+            ops_keys = [str(k) for k in ops_key]
+        else:
+            return self._send_json(400, {"ok": False, "error": "invalid_operations"})
+        ops_paths = []
+        for key in ops_keys:
+            ops_entry = OPERATIONS.get(key)
+            if not ops_entry:
+                return self._send_json(400, {"ok": False, "error": "unknown_operation_overlay", "key": key})
+            ops_paths.append(ops_entry["path"])
+
         fmt = req_body.get("format", "rolemd")
         if fmt not in ("rolemd", "skillmd"):
             return self._send_json(400, {"ok": False, "error": "invalid_format"})
@@ -167,8 +190,9 @@ class RoleMDHandler(BaseHTTPRequestHandler):
         role_path = ROLES[role_key]["path"]
         base_fm, _ = parse_md_with_frontmatter(role_path)
         overlays = [parse_md_with_frontmatter(p) for p in (ind_path, jur_path) if p]
-        merged_fm = monotonic_merge(base_fm, overlays)
-        compiled_md = compile_bundle(role_path, ind_path, jur_path, fmt)
+        applied_overlays = [parse_md_with_frontmatter(p) for p in ops_paths]
+        merged_fm = monotonic_merge(base_fm, overlays + applied_overlays)
+        compiled_md = compile_bundle(role_path, ind_path, jur_path, fmt, ops_paths)
         cache_key = "sha256:" + hashlib.sha256(compiled_md.encode("utf-8")).hexdigest()
 
         return self._send_json(

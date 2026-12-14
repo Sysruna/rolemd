@@ -94,12 +94,20 @@ def load_disclaimers(disclaimer_ids: list[str]) -> list[str]:
     return texts
 
 
-def compile_bundle(role_path: Path, industry_path: Path | None, jurisdiction_path: Path | None, fmt: str) -> str:
+def compile_bundle(
+    role_path: Path,
+    industry_path: Path | None,
+    jurisdiction_path: Path | None,
+    fmt: str,
+    operations_paths: list[Path] | None = None,
+) -> str:
     base_fm, base_body = parse_md_with_frontmatter(role_path)
     overlays = []
     for ov_path in (industry_path, jurisdiction_path):
         if ov_path:
             overlays.append(parse_md_with_frontmatter(ov_path))
+    for ov_path in operations_paths or []:
+        overlays.append(parse_md_with_frontmatter(ov_path))
 
     merged_fm = monotonic_merge(base_fm, overlays)
     disclaimer_blocks = load_disclaimers(merged_fm["disclaimers_required"])
@@ -140,9 +148,16 @@ def main() -> int:
     ap.add_argument("--role", required=True, type=Path)
     ap.add_argument("--industry", type=Path, default=None)
     ap.add_argument("--jurisdiction", type=Path, default=None)
+    ap.add_argument(
+        "--operations",
+        type=Path,
+        action="append",
+        default=None,
+        help="Operations overlay (repeatable). Applied after industry and jurisdiction overlays.",
+    )
     ap.add_argument("--format", choices=["rolemd", "skillmd"], default="rolemd")
     args = ap.parse_args()
-    output = compile_bundle(args.role, args.industry, args.jurisdiction, args.format)
+    output = compile_bundle(args.role, args.industry, args.jurisdiction, args.format, args.operations)
     sys.stdout.write(output)
     return 0
 

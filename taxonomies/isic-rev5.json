@@ -2,6 +2,7 @@
   "standard": "ISIC Rev. 5",
   "authority": "United Nations Statistics Division (UNSD)",
   "sections": {
+    "G": "Wholesale and retail trade",
     "K": "Telecommunication, computer programming, consulting, computing infrastructure and other information service activities",
     "L": "Financial and insurance activities",
     "R": "Human health and social work activities"

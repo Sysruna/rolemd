@@ -28,7 +28,8 @@
     "kind": {
       "enum": [
         "industry_overlay",
-        "jurisdiction_overlay"
+        "jurisdiction_overlay",
+        "operations_overlay"
       ]
     },
     "name": {
@@ -39,7 +40,7 @@
     },
     "overlay_id": {
       "type": "string",
-      "pattern": "^urn:rolemd:(industry|jurisdiction):.+"
+      "pattern": "^urn:rolemd:(industry|jurisdiction|operations):.+"
     },
     "version": {
       "type": "string",

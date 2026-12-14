@@ -113,10 +113,29 @@ def main() -> int:
         for err in overlay_validator.iter_errors(fm):
             errors.append(f"{of.relative_to(REPO_ROOT)}: schema error: {err.message}")
 
+        rel = of.relative_to(REPO_ROOT)
         if fm.get("kind") == "industry_overlay":
             sec = fm.get("taxonomy", {}).get("isic_rev5")
             if sec not in isic_data["sections"]:
                 errors.append(f"{of.relative_to(REPO_ROOT)}: unknown ISIC Rev. 5 section '{sec}'")
+
+        # Path rule for overlay families: the directory must match the declared kind.
+        kind = fm.get("kind")
+        expected_dir = {
+            "industry_overlay": "overlays/industries",
+            "jurisdiction_overlay": "overlays/jurisdictions",
+            "operations_overlay": "overlays/operations",
+        }.get(kind)
+        if expected_dir and not str(rel).startswith(expected_dir + "/"):
+            errors.append(f"{rel}: kind '{kind}' must live under {expected_dir}/")
+
+        # Operations overlays are organisation-neutral: no industry or jurisdiction scoping.
+        if kind == "operations_overlay":
+            tax = fm.get("taxonomy") or {}
+            if tax.get("isic_rev5") or tax.get("jurisdiction"):
+                errors.append(f"{rel}: operations_overlay must not set taxonomy.isic_rev5 or taxonomy.jurisdiction")
+            if not str(fm.get("overlay_id", "")).startswith("urn:rolemd:operations:"):
+                errors.append(f"{rel}: operations_overlay_id must start with 'urn:rolemd:operations:'")
 
         for d_id in fm.get("disclaimers_required", []):
             if not (REPO_ROOT / "disclaimers" / f"{d_id}.md").exists():

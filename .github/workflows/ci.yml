@@ -32,6 +32,7 @@ jobs:
         run: |
           python3 tools/compiler/compile_role.py             --role roles/global/2-professionals/2512/software-developer/ROLE.md             --industry overlays/industries/L/64/finance-fintech-insurance.overlay.md             --jurisdiction overlays/jurisdictions/kr/2/kr-regulated-general.overlay.md             --format rolemd > /dev/null
           python3 tools/compiler/compile_role.py             --role roles/global/2-professionals/2611/legal-research-support/ROLE.md             --jurisdiction overlays/jurisdictions/kr/2/kr-regulated-general.overlay.md             --format skillmd > /dev/null
+          python3 tools/compiler/compile_role.py             --role roles/global/2-professionals/2529/read-only-infra-auditor/ROLE.md             --industry overlays/industries/G/47/store-pos-procurement-operator.overlay.md             --operations overlays/operations/shared-desktop-contention-guard.overlay.md             --operations overlays/operations/session-isolation-secret-hygiene.overlay.md             --format rolemd > /dev/null
 
   gate3-native-dco:
     name: Gate 3 (Native DCO Sign-off Check)
