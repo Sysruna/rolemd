@@ -18,7 +18,7 @@ While the agentic ecosystem already has open standards for tool connectivity (`M
    - `policies.forbid`, `policies.hitl_gates`, `disclaimers_required` = `union` (append-only)
    - `policies.permit` = `intersection` minus `forbid`
 4. **Zero-Trust Supply Chain**: Every PR passes hidden-character/Unicode Tag (`U+E0000-U+E007F`), BiDi, HTML comment, and external Markdown image blocking, JSON Schema validation, monotonic merge checks, and native GitHub Actions DCO (`git commit -s`).
-5. **Dual License**: Code, schemas, and tooling are **Apache-2.0**; role and overlay Markdown content is **CC-BY-4.0**.
+5. **Dual License**: Code, schemas, and tooling are **Apache-2.0** ([LICENSE](LICENSE)); role and overlay Markdown content is **CC-BY-4.0** ([LICENSE-CONTENT](LICENSE-CONTENT)).
 
 ## Seed Catalog (v0.2.0-alpha, 31 Artifacts)
 

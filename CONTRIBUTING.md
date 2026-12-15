@@ -12,6 +12,12 @@ git commit -s -m "feat(roles): add ISCO 2512 software developer role"
 
 Our native GitHub Actions DCO check verifies every commit in a pull request.
 
+## Contribution Licensing
+
+By submitting a pull request, you agree that your contribution is licensed under the Apache-2.0 License.
+
+Role and overlay Markdown contributions are additionally made available under CC-BY-4.0, consistent with [LICENSE-CONTENT](LICENSE-CONTENT).
+
 ## 2. Language Policy (3-Tier Model)
 
 - `roles/global/`: **100% English** canonical source. Do not duplicate base roles in other languages.

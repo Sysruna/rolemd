@@ -2,8 +2,10 @@ rolemd (Open Role Specification v1.0)
 Copyright 2026 rolemd Contributors
 
 This repository uses a dual-license model:
-- Code, schemas, CLI, and CI workflows: Apache License 2.0 (LICENSE-CODE)
-- Role Markdown, overlays, and disclaimers: CC BY 4.0 (LICENSE-CONTENT)
+- Software code, JSON schemas, validators, compilers, exporters, CLI tools
+  (spec/, tools/) and CI workflows (.github/): Apache License 2.0 (LICENSE)
+- Role and overlay Markdown content, taxonomy crosswalks, and disclaimers
+  (roles/, overlays/, taxonomies/, disclaimers/): CC BY 4.0 (LICENSE-CONTENT)
 
 Upstream International Taxonomy & Reference Attributions:
 1. ISCO-08 (International Standard Classification of Occupations 2008)
