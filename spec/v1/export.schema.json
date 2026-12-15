@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:x-sysruna:contract:rolemd/export@1.0",
+  "title": "rolemd export manifest (v1.0)",
+  "description": "Metadata that describes one `rolemd export --to agents-md|skill-md` result, emitted beside the exported file (never inside it). It records the target format, whether the frontmatter was stripped, the token-budget line count and the identity of the compiled bundle the export is a view of.",
+  "schema_version": "1.0",
+  "license": "Apache-2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "target",
+    "frontmatter_stripped",
+    "bundle",
+    "output"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "target": {
+      "type": "string",
+      "description": "Export target. agents-md strips the frontmatter by default; skill-md keeps it because the frontmatter is the target format.",
+      "enum": [
+        "agents-md",
+        "skill-md"
+      ]
+    },
+    "frontmatter_stripped": {
+      "type": "boolean",
+      "description": "True when the YAML frontmatter was removed from the emitted document."
+    },
+    "bundle": {
+      "type": "object",
+      "description": "Identity of the compiled bundle this export is a view of, in the shared stack form.",
+      "additionalProperties": false,
+      "required": [
+        "urn",
+        "sha256"
+      ],
+      "properties": {
+        "urn": {
+          "type": "string",
+          "pattern": "^urn:x-sysruna:role:[a-z0-9][a-z0-9._/-]*[a-z0-9]@[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "total_lines"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "Repository-relative or caller-supplied output path, POSIX separators.",
+          "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._/-]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "total_lines": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frontmatter_lines": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "skill-md only: frontmatter lines excluded from the token-budget count."
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "description": "Result of the token-budget check for this export (see docs/TOKEN_BUDGET_LINTER.md).",
+      "additionalProperties": false,
+      "properties": {
+        "limit_lines": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 150
+        },
+        "counted_lines": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "warn",
+            "fail"
+          ]
+        }
+      }
+    }
+  }
+}

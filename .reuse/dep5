@@ -1,0 +1,29 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: rolemd
+Upstream-Contact: https://github.com/wgd85/rolemd/issues
+Source: https://github.com/wgd85/rolemd
+
+Files: *
+Copyright: 2026 rolemd Contributors
+License: Apache-2.0
+
+Files: roles/*
+ overlays/*
+ taxonomies/*
+ disclaimers/*
+Copyright: 2026 rolemd Contributors
+License: CC-BY-4.0
+
+Files: docs/*
+ README.md
+ CONTRIBUTING.md
+ GOVERNANCE.md
+ SECURITY.md
+ NOTICE
+Copyright: 2026 rolemd Contributors
+License: CC-BY-4.0
+
+Files: spec/*
+ schemas/*
+Copyright: 2026 rolemd Contributors
+License: Apache-2.0

@@ -1,13 +1,22 @@
 rolemd (Open Role Specification v1.0)
 Copyright 2026 rolemd Contributors
 
-This repository uses a dual-license model:
+This repository uses a dual-license model, mapped per path in .reuse/dep5
+(REUSE specification) with licence texts under LICENSES/:
+
 - Software code, JSON schemas, validators, compilers, exporters, CLI tools
-  (spec/, tools/) and CI workflows (.github/): Apache License 2.0 (LICENSE)
+  (spec/, schemas/, tools/) and CI workflows (.github/):
+  Apache License 2.0 — LICENSES/Apache-2.0.txt
 - Role and overlay Markdown content, taxonomy crosswalks, and disclaimers
-  (roles/, overlays/, taxonomies/, disclaimers/): CC BY 4.0 (LICENSE-CONTENT)
+  (roles/, overlays/, taxonomies/, disclaimers/):
+  Creative Commons Attribution 4.0 International — LICENSES/CC-BY-4.0.txt
+- Documentation (docs/ and root Markdown): CC BY 4.0
+
+Files without a per-file SPDX header are covered by .reuse/dep5. A file that
+does carry a header states its own licence and that header wins.
 
 Upstream International Taxonomy & Reference Attributions:
+
 1. ISCO-08 (International Standard Classification of Occupations 2008)
    Source: International Labour Organization (ILO)
    Reference: https://www.ilo.org/publications/international-standard-classification-occupations-2008-isco-08-structure
@@ -24,3 +33,37 @@ Upstream International Taxonomy & Reference Attributions:
    Source: U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), CC BY 4.0.
    Modifications may be made when mapping occupation descriptors into ROLE.md format.
    Reference: https://www.onetcenter.org/
+
+Standards referenced by the schemas and manifests in this repository
+(quoted as vocabulary; no third-party code is vendored):
+
+5. JSON Schema 2020-12
+   Source: JSON Schema Org
+   Reference: https://json-schema.org/draft/2020-12/
+
+6. RFC 9457 — Problem Details for HTTP APIs
+   Source: IETF
+   Reference: https://www.rfc-editor.org/rfc/rfc9457
+
+7. RFC 6750 — Bearer Token Usage
+   Source: IETF
+   Reference: https://www.rfc-editor.org/rfc/rfc6750
+
+8. RFC 8785 — JSON Canonicalization Scheme (JCS)
+   Source: IETF
+   Reference: https://www.rfc-editor.org/rfc/rfc8785
+
+9. OpenID AuthZEN Authorization API 1.0
+   Source: OpenID Foundation
+   Reference: https://openid.net/specs/authorization-api-1_0.html
+
+10. AGENTS.md convention (repository-level agent instructions)
+    Reference: https://agents.md/
+
+11. SKILL.md convention (Agent Skills task procedures)
+    Reference: https://github.com/anthropics/skills
+
+Role, occupation and organisation names used in this corpus describe work, not
+people; any name of a professional body or licensing authority is used
+descriptively to identify the authority whose rules a jurisdiction overlay
+cites.

@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:x-sysruna:contract:rolemd/digest@1.0",
+  "title": "rolemd compile digest manifest (v1.0)",
+  "description": "Output of `rolemd compile --emit-digest`. Pins a compiled role bundle by identity (urn + sha256), names the compiler version and the digest of every input, so a consumer can verify what it is about to execute and detect a base role that changed after the review (TOCTOU). No timestamps: the manifest is reproducible.",
+  "schema_version": "1.0",
+  "license": "Apache-2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "urn",
+    "sha256",
+    "compiler",
+    "inputs",
+    "output"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "urn": {
+      "type": "string",
+      "description": "Identity of the compiled bundle in the shared stack form: role identity plus the bundle version.",
+      "pattern": "^urn:x-sysruna:role:[a-z0-9][a-z0-9._/-]*[a-z0-9]@[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$"
+    },
+    "sha256": {
+      "type": "string",
+      "description": "Digest of the emitted document bytes (UTF-8, LF, no BOM), equal to output.sha256.",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "compiler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "const": "rolemd",
+          "description": "Fixed command name; a shortened or misspelled form is never emitted."
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$"
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "description": "Every artifact the bundle was built from, in canonical order: base_role, industry_overlay, jurisdiction_overlay, then operations overlays in command-line order.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "urn",
+          "sha256",
+          "kind",
+          "path"
+        ],
+        "properties": {
+          "urn": {
+            "type": "string",
+            "pattern": "^urn:x-sysruna:(role|policy):[a-z0-9][a-z0-9._/-]*[a-z0-9]@[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.]+)?$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^sha256:[a-f0-9]{64}$"
+          },
+          "kind": {
+            "enum": [
+              "base_role",
+              "industry_overlay",
+              "jurisdiction_overlay",
+              "operations_overlay"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "description": "Repository-relative POSIX path of the source file.",
+            "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._/-]+$"
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "sha256"
+      ],
+      "properties": {
+        "format": {
+          "enum": [
+            "rolemd",
+            "agents-md",
+            "skill-md"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^sha256:[a-f0-9]{64}$"
+        },
+        "total_lines": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Line count of the emitted document, counted by the rule in docs/TOKEN_BUDGET_LINTER.md."
+        },
+        "frontmatter_stripped": {
+          "type": "boolean",
+          "description": "True for an export that removed the YAML frontmatter by default."
+        }
+      }
+    },
+    "merge": {
+      "type": "object",
+      "description": "Human-readable summary of the monotonic merge. Not digested.",
+      "additionalProperties": false,
+      "properties": {
+        "risk_tier": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "autonomy_level": {
+          "enum": [
+            "autonomous",
+            "hotl",
+            "hitl_pre_approval",
+            "prohibited_direct_practice"
+          ]
+        },
+        "forbid_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hitl_gate_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "disclaimers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "canonicalization": {
+      "type": "string",
+      "const": "RFC8785",
+      "description": "Canonical JSON serialisation (JCS) relied on for the JSON members; the document digest itself is over raw bytes."
+    }
+  }
+}

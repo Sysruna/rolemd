@@ -4,6 +4,9 @@
 
 While the agentic ecosystem already has open standards for tool connectivity (`MCP`), repository coding rules (`AGENTS.md`), reusable task procedures (`SKILL.md`), and inter-agent delegation (`A2A`), there has been no neutral, compilable specification for **professional judgment, authority boundaries, and jurisdictional compliance**. `rolemd` fills that gap.
 
+- **Current release:** [`v0.2.0`](https://github.com/wgd85/rolemd/releases/tag/v0.2.0) — 31 seed artifacts, dual licence with REUSE/SPDX mapping, shared contracts `1.0`, and the `v0.2` command surface specified.
+- **Scope of `v0.2.0`:** documentation, JSON Schema and governance. The validator and compiler keep the same commands; the new CLI surface (`export`, `--emit-digest`, `lint`) is specified and implemented by the runtime workstream.
+
 ## Key Design Principles
 
 1. **Dual-Layer Format (`ROLE.md`)**: Strict YAML frontmatter (normative, machine-enforced truth) + 6 standardized Markdown sections (human- and LLM-readable judgment heuristics, SOPs, and anti-patterns). Compatible with `SKILL.md` (`name`, `description`, folder structure).
@@ -18,24 +21,30 @@ While the agentic ecosystem already has open standards for tool connectivity (`M
    - `policies.forbid`, `policies.hitl_gates`, `disclaimers_required` = `union` (append-only)
    - `policies.permit` = `intersection` minus `forbid`
 4. **Zero-Trust Supply Chain**: Every PR passes hidden-character/Unicode Tag (`U+E0000-U+E007F`), BiDi, HTML comment, and external Markdown image blocking, JSON Schema validation, monotonic merge checks, and native GitHub Actions DCO (`git commit -s`).
-5. **Dual License**: Code, schemas, and tooling are **Apache-2.0** ([LICENSE](LICENSE)); role and overlay Markdown content is **CC-BY-4.0** ([LICENSE-CONTENT](LICENSE-CONTENT)).
+5. **Dual License**: Code, schemas, and tooling are **Apache-2.0** ([LICENSE](LICENSE)); role and overlay Markdown content is **CC-BY-4.0** ([LICENSE-CONTENT](LICENSE-CONTENT)). Licence texts live in [`LICENSES/`](LICENSES/), the per-path mapping in [`.reuse/dep5`](.reuse/dep5) (REUSE), and the attributions in [`NOTICE`](NOTICE).
+6. **Portable output (`v0.2`)**: one compiled bundle, two ecosystem exports (`rolemd export --to agents-md|skill-md`, frontmatter stripped by default), a **150-line token-budget ceiling** on the compiled output, **stale overlay keys are a validation failure**, and `rolemd compile --emit-digest` pins a bundle by `urn` + `sha256` so a consumer can close the TOCTOU gap between review and execution.
 
-## Seed Catalog (v0.2.0-alpha, 31 Artifacts)
+## Seed Catalog (v0.2.0, 31 Artifacts)
 
 - **16 Base Roles** covering all 5 organizational layers (`executive`, `department`, `practitioner`, `specialist`, `oversight`) and all 4 risk tiers (`low`, `medium`, `high`, `critical`).
 - **4 Industry Overlays** (ISIC Rev. 5): Section `G`/Division `47` (Retail store operations, POS & procurement), Section `K` (Software/IT/Computing), Section `L` (Finance/Fintech/Insurance), Section `R` (Human Health/Healthcare).
 - **3 Jurisdiction Overlays**: `KR` (South Korea), `US` (United States), `EU` (European Union).
 - **8 Operations Overlays** (`overlays/operations/`, organisation-neutral): watch-loop integrity, watch credential fallback & report budget, multi-channel acknowledgement discipline, shared desktop contention guard, non-blocking watchdog & handoff, session isolation & secret hygiene, public artifact sanitization gate, payload budget & UI fallback.
 
-### v0.2.0-alpha Additions
+### v0.2.0 additions
+
+Documentation, schema and governance only — no runtime change:
 
 | Artifact | Path | What it adds |
 | --- | --- | --- |
-| `read-only-infra-auditor` (base role, ISCO 2529) | `roles/global/2-professionals/2529/read-only-infra-auditor/` | Inventory a live host without changing it; produce a rebuild/migration checklist |
-| `store-pos-procurement-operator` (industry overlay, ISIC G/47) | `overlays/industries/G/47/` | Incremental sync and single-session discipline for POS/procurement automation |
-| 8 operations overlays | `overlays/operations/` | Failure modes observed in real agent operations, normalised from 12 submitted rule packs |
-
-Operations overlays enter the merge as a third overlay family, so `base_role + industry + jurisdiction + operations` remains monotonic: risk can only rise, autonomy can only tighten, and `forbid` / `hitl_gates` are append-only.
+| Audit reflection | `docs/P0_AUDIT_v0.2.0.md` | the four `v0.2` design decisions in one page, with links |
+| CLI specification | `docs/CLI_SPEC_v0.2.md` | `rolemd` command surface, `export --to`, `--emit-digest`, stable exit codes |
+| Token budget | `docs/TOKEN_BUDGET_LINTER.md` | the 150-line ceiling, the exact counting rule, the edit order when over |
+| Stale overlay validation | `docs/STALE_OVERLAY_VALIDATION.md` | which overlay members are references, and why a miss fails validation |
+| Digest & pinning | `docs/DIGEST_AND_PINNING.md` | `--emit-digest` manifest, `urn` mapping, what a digest does and does not prove |
+| Manifests | `spec/v1/digest.schema.json`, `spec/v1/export.schema.json` | machine-readable shape of the digest and export manifests |
+| Shared contracts | `schemas/contracts/` | identity, decision, problem, receipt — byte-identical across the stack, pinned by digest |
+| Governance | `LICENSES/`, `.reuse/dep5`, `NOTICE`, `GOVERNANCE.md` | dual licence plus REUSE/SPDX, DCO, release gate, errata and dispute handling |
 
 ## Quickstart
 
@@ -43,7 +52,7 @@ Operations overlays enter the merge as a third overlay family, so `base_role + i
 # Install minimal Python dependencies (PyYAML + jsonschema)
 pip install pyyaml jsonschema
 
-# 1. Run full Day 1-15 validation suite (hygiene + schema + taxonomy + monotonic merge)
+# 1. Run the full validation suite (hygiene + schema + taxonomy + monotonic merge)
 python3 tools/validator/validate.py
 
 # 2. Compile a deterministic role bundle (e.g., Software Developer + Finance/Fintech + KR)
@@ -56,10 +65,43 @@ python3 tools/compiler/compile_role.py   --role roles/global/2-professionals/251
 python3 tools/compiler/compile_role.py   --role roles/global/2-professionals/2529/read-only-infra-auditor/ROLE.md   --industry overlays/industries/G/47/store-pos-procurement-operator.overlay.md   --operations overlays/operations/shared-desktop-contention-guard.overlay.md   --format rolemd
 ```
 
+The `v0.2` command surface (specified, pending implementation) is a wrapper over the same compiler:
+
+```bash
+rolemd compile --role <ROLE.md> --industry <overlay> --jurisdiction <overlay> --emit-digest
+rolemd export  --role <ROLE.md> --to agents-md          # frontmatter stripped by default
+rolemd export  --role <ROLE.md> --to skill-md
+rolemd lint    --role <ROLE.md> --max-lines 150 --strict
+```
+
+`compile` writes the document to **stdout** and any diagnostic, line count or digest to **stderr**, so `rolemd compile … > bundle.md` stays usable in a pipeline. See [`docs/CLI_SPEC_v0.2.md`](docs/CLI_SPEC_v0.2.md).
+
+## Documents and machine-readable artifacts
+
+Every artifact below is pinned to tag `v0.2.0`, so a consumer can pin what it read and verify the bytes with `sha256`.
+
+| Artifact | Path in the repo | Pinned raw URL |
+| --- | --- | --- |
+| Role frontmatter schema | `spec/v1/role.schema.json` | [`raw/v0.2.0/spec/v1/role.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.0/spec/v1/role.schema.json) |
+| Overlay frontmatter schema | `spec/v1/overlay.schema.json` | [`raw/v0.2.0/spec/v1/overlay.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.0/spec/v1/overlay.schema.json) |
+| Digest manifest schema | `spec/v1/digest.schema.json` | [`raw/v0.2.0/spec/v1/digest.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.0/spec/v1/digest.schema.json) |
+| Export manifest schema | `spec/v1/export.schema.json` | [`raw/v0.2.0/spec/v1/export.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.0/spec/v1/export.schema.json) |
+| Shared contracts (4) | `schemas/contracts/` | [`raw/v0.2.0/schemas/contracts/README.md`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.0/schemas/contracts/README.md) |
+| Contract digest lock | `schemas/contracts/CONTRACTS.lock.json` | [`raw/v0.2.0/schemas/contracts/CONTRACTS.lock.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.0/schemas/contracts/CONTRACTS.lock.json) |
+| Specification v1.0 | `spec/v1/SPEC.md` | [`blob/v0.2.0/spec/v1/SPEC.md`](https://github.com/wgd85/rolemd/blob/v0.2.0/spec/v1/SPEC.md) |
+| Audit reflection | `docs/P0_AUDIT_v0.2.0.md` | [`blob/v0.2.0/docs/P0_AUDIT_v0.2.0.md`](https://github.com/wgd85/rolemd/blob/v0.2.0/docs/P0_AUDIT_v0.2.0.md) |
+| CLI specification | `docs/CLI_SPEC_v0.2.md` | [`blob/v0.2.0/docs/CLI_SPEC_v0.2.md`](https://github.com/wgd85/rolemd/blob/v0.2.0/docs/CLI_SPEC_v0.2.md) |
+| Token budget | `docs/TOKEN_BUDGET_LINTER.md` | [`blob/v0.2.0/docs/TOKEN_BUDGET_LINTER.md`](https://github.com/wgd85/rolemd/blob/v0.2.0/docs/TOKEN_BUDGET_LINTER.md) |
+| Stale overlay validation | `docs/STALE_OVERLAY_VALIDATION.md` | [`blob/v0.2.0/docs/STALE_OVERLAY_VALIDATION.md`](https://github.com/wgd85/rolemd/blob/v0.2.0/docs/STALE_OVERLAY_VALIDATION.md) |
+| Digest & pinning | `docs/DIGEST_AND_PINNING.md` | [`blob/v0.2.0/docs/DIGEST_AND_PINNING.md`](https://github.com/wgd85/rolemd/blob/v0.2.0/docs/DIGEST_AND_PINNING.md) |
+| Contracts, as consumed here | `docs/CONTRACTS.md` | [`blob/v0.2.0/docs/CONTRACTS.md`](https://github.com/wgd85/rolemd/blob/v0.2.0/docs/CONTRACTS.md) |
+| Governance | `GOVERNANCE.md` | [`blob/v0.2.0/GOVERNANCE.md`](https://github.com/wgd85/rolemd/blob/v0.2.0/GOVERNANCE.md) |
+| Changelog | `CHANGELOG.md` | [`blob/v0.2.0/CHANGELOG.md`](https://github.com/wgd85/rolemd/blob/v0.2.0/CHANGELOG.md) |
+
 ## Repository Layout
 
 ```text
-spec/v1/                 # Open Role Specification v1.0 & JSON Schemas
+spec/v1/                 # Open Role Specification v1.0, JSON Schemas, digest/export manifests
 roles/global/            # Canonical English base roles (ISCO-08 sharded)
 overlays/industries/     # ISIC Rev. 5 industry overlays
 overlays/jurisdictions/  # Bilingual country/region legal & cultural overlays
@@ -68,8 +110,25 @@ taxonomies/              # Official ISCO-08 & ISIC Rev. 5 reference tables
 disclaimers/             # Centralized statutory & AI transparency disclaimers
 tools/validator/         # Hygiene, schema, taxonomy, and monotonic merge validator
 tools/compiler/          # Deterministic role compiler & SKILL.md exporter
+schemas/contracts/       # Shared lightweight contracts (identity, decision, problem, receipt)
+docs/                    # CLI, token budget, stale overlay, digest, contracts, audit reflection
+LICENSES/                # Apache-2.0, CC-BY-4.0, CC0-1.0 texts (REUSE)
 ```
+
+## Part of the Open AI Agent Stack ([Sysruna](https://github.com/wgd85))
+
+- **`rolemd`** — Portable `ROLE.md` job & capability specs
+- **[`vestmd`](https://github.com/wgd85/vestmd)** — `VEST.md` JIT least-privilege delegation & parameter guards
+- **[`syncdok`](https://github.com/wgd85/syncdok)** — Synchronized multi-agent collaboration & documentation engine
+- **[`agentapis`](https://github.com/wgd85/agentapis)** — Verified registry of agent-allowed APIs, MCP servers & x402 endpoints
 
 ## Contributing
 
-All contributions require a Developer Certificate of Origin sign-off (`git commit -s`) and human verification of domain facts. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+All contributions require a Developer Certificate of Origin sign-off (`git commit -s`) and human verification of domain facts. See [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [SECURITY.md](SECURITY.md). A role or overlay is a statement about a profession and a jurisdiction; a change to a statutory reference or a guardrail is reviewed by a human who read the statute, not by a linter.
+
+## License
+
+- **Code, schemas, tooling** (`tools/`, `spec/`, `schemas/`, `.github/`): **Apache-2.0** — [`LICENSE`](LICENSE), [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt)
+- **Role and overlay Markdown, taxonomy crosswalks, disclaimers** (`roles/`, `overlays/`, `taxonomies/`, `disclaimers/`): **CC-BY-4.0** — [`LICENSE-CONTENT`](LICENSE-CONTENT), [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)
+- **Documentation** (`docs/`, root Markdown): **CC-BY-4.0**
+- Per-path mapping: [`.reuse/dep5`](.reuse/dep5) (REUSE specification) and [`NOTICE`](NOTICE), which also carries the upstream ISCO-08, ISIC Rev. 5, ESCO and O*NET attributions.
