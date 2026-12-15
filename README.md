@@ -4,8 +4,9 @@
 
 While the agentic ecosystem already has open standards for tool connectivity (`MCP`), repository coding rules (`AGENTS.md`), reusable task procedures (`SKILL.md`), and inter-agent delegation (`A2A`), there has been no neutral, compilable specification for **professional judgment, authority boundaries, and jurisdictional compliance**. `rolemd` fills that gap.
 
-- **Current release:** [`v0.2.1`](https://github.com/wgd85/rolemd/releases/tag/v0.2.1) — 31 seed artifacts, dual licence with REUSE/SPDX mapping, shared contracts `0.2.1` (five schemas and one digest lock), packaging metadata and a `DISPUTES.md` alongside `GOVERNANCE.md`.
-- **Scope of `v0.2.1`:** hotfix release. The shared contracts are replaced with the upstream `0.2.1` set byte for byte, and packaging plus dispute policy are added; runtime code (the validator, the compiler and the HTTP API) is unchanged. The CLI surface (`export`, `--emit-digest`, `lint`) remains specified and is implemented by the runtime workstream.
+- **Current release:** [`v0.2.2`](https://github.com/wgd85/rolemd/releases/tag/v0.2.2) — 31 seed artifacts, dual licence with REUSE/SPDX mapping, shared contracts `0.2.2` (five schemas and one digest lock), packaging metadata and a `DISPUTES.md` alongside `GOVERNANCE.md`.
+- **Scope of `v0.2.2`:** closing patch. The shared contracts move to the upstream `0.2.2` set byte for byte, `disclaimers/*.md` are declared as package data, and the ecosystem list is corrected; runtime code (the validator, the compiler and the HTTP API) is unchanged (see [What `v0.2.2` changes](#what-v022-changes)).
+- **Scope of `v0.2.1`:** hotfix release. The shared contracts are replaced with the upstream `0.2.1` set byte for byte, and packaging plus dispute policy are added.
 - **Scope of `v0.2.0`:** documentation, JSON Schema and governance. The validator and compiler keep the same commands.
 
 ## Key Design Principles
@@ -31,6 +32,15 @@ While the agentic ecosystem already has open standards for tool connectivity (`M
 - **4 Industry Overlays** (ISIC Rev. 5): Section `G`/Division `47` (Retail store operations, POS & procurement), Section `K` (Software/IT/Computing), Section `L` (Finance/Fintech/Insurance), Section `R` (Human Health/Healthcare).
 - **3 Jurisdiction Overlays**: `KR` (South Korea), `US` (United States), `EU` (European Union).
 - **8 Operations Overlays** (`overlays/operations/`, organisation-neutral): watch-loop integrity, watch credential fallback & report budget, multi-channel acknowledgement discipline, shared desktop contention guard, non-blocking watchdog & handoff, session isolation & secret hygiene, public artifact sanitization gate, payload budget & UI fallback.
+
+### What `v0.2.2` changes
+
+A **closing patch** for the shared contracts and the packaging metadata. **No runtime code, role or overlay content changes:** `tools/validator/validate.py`, `tools/compiler/compile_role.py` and `tools/api/server.py` are the same files, and the 31 seed artifacts are untouched.
+
+- **Shared contracts `0.2.2`** in `schemas/contracts/`: `identifier`, `schema-pin`, `authzen-decision`, `problem` and `receipt`, byte-identical to the sibling projects and pinned by `contracts.lock.json`. `identifier` gains the `agent`, `owner` and `adapter` kinds (14 in total) and allows a dotted reverse-domain namespace (`com.stripe`), and `receipt` pins `receipt_version: "0.2.2"`.
+- **`pyproject.toml`** — `disclaimers/*.md` (EU, KR and US statutory and AI-transparency notices) are declared as package data, so a wheel or sdist carries the notices a compiled bundle injects; the distribution version is `0.2.2`.
+- **`README.md`** — the ecosystem list states what `vroker` and `syncdok` are, and every version, release and contract reference points at `0.2.2`.
+- **Deferred to `v0.3.0`:** the compiler's disclaimer loader (`REPO_ROOT / "disclaimers"`) becomes an `importlib.resources` read so an installed package resolves the same files. That is runtime code and belongs to the `v0.3.0` workstream; see [`docs/BACKLOG_v0.3.0.md`](docs/BACKLOG_v0.3.0.md).
 
 ### v0.2.0 additions
 
@@ -79,28 +89,28 @@ rolemd lint    --role <ROLE.md> --max-lines 150 --strict
 
 ## Documents and machine-readable artifacts
 
-Every artifact below is pinned to tag `v0.2.1`, so a consumer can pin what it read and verify the bytes with `sha256`.
+Every artifact below is pinned to tag `v0.2.2`, so a consumer can pin what it read and verify the bytes with `sha256`.
 
 | Artifact | Path in the repo | Pinned raw URL |
 | --- | --- | --- |
-| Role frontmatter schema | `spec/v1/role.schema.json` | [`raw/v0.2.1/spec/v1/role.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.1/spec/v1/role.schema.json) |
-| Overlay frontmatter schema | `spec/v1/overlay.schema.json` | [`raw/v0.2.1/spec/v1/overlay.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.1/spec/v1/overlay.schema.json) |
-| Digest manifest schema | `spec/v1/digest.schema.json` | [`raw/v0.2.1/spec/v1/digest.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.1/spec/v1/digest.schema.json) |
-| Export manifest schema | `spec/v1/export.schema.json` | [`raw/v0.2.1/spec/v1/export.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.1/spec/v1/export.schema.json) |
-| Shared contracts (5) | `schemas/contracts/` | [`raw/v0.2.1/schemas/contracts/README.md`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.1/schemas/contracts/README.md) |
-| Contract digest lock | `schemas/contracts/contracts.lock.json` | [`raw/v0.2.1/schemas/contracts/contracts.lock.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.1/schemas/contracts/contracts.lock.json) |
-| Packaging metadata | `pyproject.toml` | [`blob/v0.2.1/pyproject.toml`](https://github.com/wgd85/rolemd/blob/v0.2.1/pyproject.toml) |
-| Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.1/DISPUTES.md`](https://github.com/wgd85/rolemd/blob/v0.2.1/DISPUTES.md) |
-| Specification v1.0 | `spec/v1/SPEC.md` | [`blob/v0.2.1/spec/v1/SPEC.md`](https://github.com/wgd85/rolemd/blob/v0.2.1/spec/v1/SPEC.md) |
-| Audit reflection | `docs/P0_AUDIT_v0.2.0.md` | [`blob/v0.2.1/docs/P0_AUDIT_v0.2.0.md`](https://github.com/wgd85/rolemd/blob/v0.2.1/docs/P0_AUDIT_v0.2.0.md) |
-| CLI specification | `docs/CLI_SPEC_v0.2.md` | [`blob/v0.2.1/docs/CLI_SPEC_v0.2.md`](https://github.com/wgd85/rolemd/blob/v0.2.1/docs/CLI_SPEC_v0.2.md) |
-| Token budget | `docs/TOKEN_BUDGET_LINTER.md` | [`blob/v0.2.1/docs/TOKEN_BUDGET_LINTER.md`](https://github.com/wgd85/rolemd/blob/v0.2.1/docs/TOKEN_BUDGET_LINTER.md) |
-| Stale overlay validation | `docs/STALE_OVERLAY_VALIDATION.md` | [`blob/v0.2.1/docs/STALE_OVERLAY_VALIDATION.md`](https://github.com/wgd85/rolemd/blob/v0.2.1/docs/STALE_OVERLAY_VALIDATION.md) |
-| Digest & pinning | `docs/DIGEST_AND_PINNING.md` | [`blob/v0.2.1/docs/DIGEST_AND_PINNING.md`](https://github.com/wgd85/rolemd/blob/v0.2.1/docs/DIGEST_AND_PINNING.md) |
-| Contracts, as consumed here | `docs/CONTRACTS.md` | [`blob/v0.2.1/docs/CONTRACTS.md`](https://github.com/wgd85/rolemd/blob/v0.2.1/docs/CONTRACTS.md) |
-| Governance | `GOVERNANCE.md` | [`blob/v0.2.1/GOVERNANCE.md`](https://github.com/wgd85/rolemd/blob/v0.2.1/GOVERNANCE.md) |
-| Security policy | `SECURITY.md` | [`blob/v0.2.1/SECURITY.md`](https://github.com/wgd85/rolemd/blob/v0.2.1/SECURITY.md) |
-| Changelog | `CHANGELOG.md` | [`blob/v0.2.1/CHANGELOG.md`](https://github.com/wgd85/rolemd/blob/v0.2.1/CHANGELOG.md) |
+| Role frontmatter schema | `spec/v1/role.schema.json` | [`raw/v0.2.2/spec/v1/role.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.2/spec/v1/role.schema.json) |
+| Overlay frontmatter schema | `spec/v1/overlay.schema.json` | [`raw/v0.2.2/spec/v1/overlay.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.2/spec/v1/overlay.schema.json) |
+| Digest manifest schema | `spec/v1/digest.schema.json` | [`raw/v0.2.2/spec/v1/digest.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.2/spec/v1/digest.schema.json) |
+| Export manifest schema | `spec/v1/export.schema.json` | [`raw/v0.2.2/spec/v1/export.schema.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.2/spec/v1/export.schema.json) |
+| Shared contracts (5) | `schemas/contracts/` | [`raw/v0.2.2/schemas/contracts/README.md`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.2/schemas/contracts/README.md) |
+| Contract digest lock | `schemas/contracts/contracts.lock.json` | [`raw/v0.2.2/schemas/contracts/contracts.lock.json`](https://raw.githubusercontent.com/wgd85/rolemd/v0.2.2/schemas/contracts/contracts.lock.json) |
+| Packaging metadata | `pyproject.toml` | [`blob/v0.2.2/pyproject.toml`](https://github.com/wgd85/rolemd/blob/v0.2.2/pyproject.toml) |
+| Disputes and corrections | `DISPUTES.md` | [`blob/v0.2.2/DISPUTES.md`](https://github.com/wgd85/rolemd/blob/v0.2.2/DISPUTES.md) |
+| Specification v1.0 | `spec/v1/SPEC.md` | [`blob/v0.2.2/spec/v1/SPEC.md`](https://github.com/wgd85/rolemd/blob/v0.2.2/spec/v1/SPEC.md) |
+| Audit reflection | `docs/P0_AUDIT_v0.2.0.md` | [`blob/v0.2.2/docs/P0_AUDIT_v0.2.0.md`](https://github.com/wgd85/rolemd/blob/v0.2.2/docs/P0_AUDIT_v0.2.0.md) |
+| CLI specification | `docs/CLI_SPEC_v0.2.md` | [`blob/v0.2.2/docs/CLI_SPEC_v0.2.md`](https://github.com/wgd85/rolemd/blob/v0.2.2/docs/CLI_SPEC_v0.2.md) |
+| Token budget | `docs/TOKEN_BUDGET_LINTER.md` | [`blob/v0.2.2/docs/TOKEN_BUDGET_LINTER.md`](https://github.com/wgd85/rolemd/blob/v0.2.2/docs/TOKEN_BUDGET_LINTER.md) |
+| Stale overlay validation | `docs/STALE_OVERLAY_VALIDATION.md` | [`blob/v0.2.2/docs/STALE_OVERLAY_VALIDATION.md`](https://github.com/wgd85/rolemd/blob/v0.2.2/docs/STALE_OVERLAY_VALIDATION.md) |
+| Digest & pinning | `docs/DIGEST_AND_PINNING.md` | [`blob/v0.2.2/docs/DIGEST_AND_PINNING.md`](https://github.com/wgd85/rolemd/blob/v0.2.2/docs/DIGEST_AND_PINNING.md) |
+| Contracts, as consumed here | `docs/CONTRACTS.md` | [`blob/v0.2.2/docs/CONTRACTS.md`](https://github.com/wgd85/rolemd/blob/v0.2.2/docs/CONTRACTS.md) |
+| Governance | `GOVERNANCE.md` | [`blob/v0.2.2/GOVERNANCE.md`](https://github.com/wgd85/rolemd/blob/v0.2.2/GOVERNANCE.md) |
+| Security policy | `SECURITY.md` | [`blob/v0.2.2/SECURITY.md`](https://github.com/wgd85/rolemd/blob/v0.2.2/SECURITY.md) |
+| Changelog | `CHANGELOG.md` | [`blob/v0.2.2/CHANGELOG.md`](https://github.com/wgd85/rolemd/blob/v0.2.2/CHANGELOG.md) |
 
 ## Repository Layout
 
@@ -123,10 +133,10 @@ LICENSES/                # Apache-2.0, CC-BY-4.0, CC0-1.0 texts (REUSE)
 
 - **`rolemd`** — Portable `ROLE.md` job & capability specs
 - **[`vestmd`](https://github.com/wgd85/vestmd)** — `VEST.md` JIT least-privilege delegation & parameter guards
-- **[`syncdok`](https://github.com/wgd85/syncdok)** — Synchronized multi-agent collaboration & documentation engine
+- **[`syncdok`](https://github.com/wgd85/syncdok)** — ToS-safe agent docking hub for one owner: many agent vendors, one owner, every adapter inside the providers' terms
 - **[`fromfive`](https://github.com/wgd85/fromfive)** — Five-minute, zero-token watch loop that consumes the SyncDok `/v2/pulse` wire schema
 - **[`agentapis`](https://github.com/wgd85/agentapis)** — Verified registry of agent-allowed APIs, MCP servers & x402 endpoints
-- **[`vroker`](https://github.com/wgd85/vroker)** — Multi-agent work hub: tasks, approvals, shared vault and member status board
+- **[`vroker`](https://github.com/wgd85/vroker)** — Open sourcing, barter (pumasi) and escrow protocol: agents take, inspect and settle work in paid, donated or bartered form
 
 ## Contributing
 

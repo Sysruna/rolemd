@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sysruna-rolemd"
-version = "0.2.1"
+version = "0.2.2"
 description = "Open, vendor-neutral ROLE.md specifications for professional judgment, authority boundaries and jurisdictional compliance."
 readme = "README.md"
 license = { text = "Apache-2.0" }
@@ -53,3 +53,14 @@ rolemd = "rolemd.compile_role:main"
 packages = ["rolemd"]
 package-dir = { "rolemd" = "tools/compiler" }
 include-package-data = false
+
+# The statutory and AI-transparency notices a compiled bundle injects live at the
+# repository root, outside the `rolemd` package, so they ship as data files rather
+# than package data. `tools/compiler/compile_role.py` still resolves them from the
+# checkout (`REPO_ROOT / "disclaimers"`); reading the installed copies through
+# `importlib.resources` is runtime work scheduled for `v0.3.0` — see
+# docs/BACKLOG_v0.3.0.md.
+[tool.setuptools.data-files]
+"share/rolemd/disclaimers/eu" = ["disclaimers/eu/*.md"]
+"share/rolemd/disclaimers/kr" = ["disclaimers/kr/*.md"]
+"share/rolemd/disclaimers/us" = ["disclaimers/us/*.md"]

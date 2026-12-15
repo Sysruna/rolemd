@@ -2,7 +2,7 @@
 
 This repository publishes the five lightweight contracts of the open agent stack in [`schemas/contracts/`](../schemas/contracts/), byte-identical to `agentapis`, `vestmd`, `syncdok`, `fromfive` and the personal-agent runtime, and records here how each one lands on a role bundle. The normative schemas are in that directory; this page is the mapping.
 
-Status legend: **published** = document and schema in this repository at `v0.2.1`; **runtime** = a code path that emits or enforces it, owned by the runtime workstream.
+Status legend: **published** = document and schema in this repository at `v0.2.2`; **runtime** = a code path that emits or enforces it, owned by the runtime workstream.
 
 ## 1. Artifact identifier — `identifier.schema.json`
 
@@ -29,7 +29,7 @@ A role bundle is only meaningful against the schema it was validated with, so a 
 | `schema_version` | `1.0` | the `spec/v1/` schema family the frontmatter was validated against |
 | `schema_urn` | `urn:x-sysruna:schema:rolemd/role@1.0.0` (or `overlay@1.0.0`) | names the schema itself, with its own semver |
 | `digest` | `sha256` of the schema file bytes | closes the TOCTOU gap between review and execution |
-| `pinned_url` | the `raw/v0.2.1/spec/v1/role.schema.json` URL | where a consumer re-reads the exact bytes |
+| `pinned_url` | the `raw/v0.2.2/spec/v1/role.schema.json` URL | where a consumer re-reads the exact bytes |
 | `canonicalization` | `rfc8785-jcs` | the digest is over JCS-canonical JSON, so whitespace and key order do not change it |
 
 Status: published (shape and mapping), runtime (emission by `--emit-digest`).

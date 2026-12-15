@@ -2,6 +2,25 @@
 
 All notable changes to `rolemd` and the `ROLE.md` specification are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the specification follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as described in [GOVERNANCE.md](GOVERNANCE.md).
 
+## [v0.2.2] — 2026-12-15
+
+Closing patch for the shared contracts and the packaging metadata. **No runtime code, role or overlay content changes:** `tools/validator/validate.py`, `tools/compiler/compile_role.py` and `tools/api/server.py` are the same files, and the 31 seed artifacts are untouched.
+
+### Added
+
+- `docs/BACKLOG_v0.3.0.md` — the runtime backlog this patch deliberately leaves alone: the `importlib.resources` disclaimer loader, `rolemd export`, `--emit-digest`, the token-budget linter and the stale-overlay check.
+
+### Changed
+
+- `schemas/contracts/` — replaced with the upstream `0.2.2` set (`identifier`, `schema-pin`, `authzen-decision`, `problem`, `receipt`) and the single `contracts.lock.json`, byte-identical to the sibling repositories. `identifier.schema.json` adds the `agent`, `owner` and `adapter` kinds (14 in total) and a dotted reverse-domain namespace; `receipt.schema.json` pins `receipt_version: "0.2.2"`. The contract workflow validates the new lock unchanged.
+- `pyproject.toml` — `disclaimers/*.md` declared as package data (`[tool.setuptools.data-files]`, installed under `share/rolemd/disclaimers/{eu,kr,us}`) so a wheel or sdist carries the notices a compiled bundle injects; distribution version `0.2.2`.
+- `README.md` — the ecosystem list now states what `vroker` (open sourcing, barter and escrow protocol) and `syncdok` (ToS-safe agent docking hub for one owner) are; release, version and contract references point at `0.2.2`.
+- `docs/CONTRACTS.md`, `GOVERNANCE.md`, `schemas/contracts/README.md` — the contract set at `0.2.2`, the two wire schemas (`pulse`, `claim`) recorded in the lock, and pinned raw URLs at `v0.2.2`.
+
+### Notes
+
+- The compiler still resolves disclaimers from the checkout (`REPO_ROOT / "disclaimers"`). Run from an installed package that path points inside `site-packages`, so the `importlib.resources` loader is `v0.3.0` runtime work and is recorded in [`docs/BACKLOG_v0.3.0.md`](docs/BACKLOG_v0.3.0.md), not changed here.
+
 ## [v0.2.1] — 2026-12-15
 
 Hotfix release. **No runtime code is added or changed:** `tools/validator/validate.py`, `tools/compiler/compile_role.py` and `tools/api/server.py` are the same files, and the 31 seed artifacts are untouched.
