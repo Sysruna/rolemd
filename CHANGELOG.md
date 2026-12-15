@@ -2,6 +2,22 @@
 
 All notable changes to `rolemd` and the `ROLE.md` specification are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the specification follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) as described in [GOVERNANCE.md](GOVERNANCE.md).
 
+## [v0.2.1] — 2026-12-15
+
+Hotfix release. **No runtime code is added or changed:** `tools/validator/validate.py`, `tools/compiler/compile_role.py` and `tools/api/server.py` are the same files, and the 31 seed artifacts are untouched.
+
+### Added
+
+- `pyproject.toml` — distribution metadata (`sysruna-rolemd`, version `0.2.1`, Apache-2.0) and a `rolemd` console entry point mapped to the existing deterministic compiler (`tools/compiler/compile_role.py:main`). The `v0.2` command surface stays specified by [`docs/CLI_SPEC_v0.2.md`](docs/CLI_SPEC_v0.2.md), not implemented.
+- `DISPUTES.md` — dispute, correction and appeal policy: what can be contested, who may raise it, the 24-hour acknowledgement / 72-hour first-review / 7-day resolution windows, possible outcomes, maintainer recusal, and appeal.
+
+### Changed
+
+- `schemas/contracts/` — replaced with the upstream `0.2.1` set (`identifier`, `schema-pin`, `authzen-decision`, `problem`, `receipt`) and the single `contracts.lock.json`, byte-identical to the sibling repositories. `identity.schema.json`, `decision.schema.json` and `CONTRACTS.lock.json` are removed rather than kept beside the new files.
+- `.github/workflows/contracts.yml` — validates exactly the locked contract set (file names, `$id` per file, Draft 2020-12), verifies `sha256` and byte length of every locked file, and fails on a contract file the lock does not list.
+- `README.md`, `docs/CONTRACTS.md` — the five-contract mapping, the new lock path, `fromfive` and `vroker` in the ecosystem list, and `v0.2.1` pinned raw URLs.
+- `GOVERNANCE.md`, `CONTRIBUTING.md` — shared-contract section and lock path updated; `DISPUTES.md` added to the CC-BY-4.0 root-Markdown licence map.
+
 ## [v0.2.0] — 2026-12-15
 
 Documentation, JSON Schema and governance release. **No runtime behaviour is added or changed:** `tools/validator/validate.py` and `tools/compiler/compile_role.py` keep the same commands, the three CI gates keep the same tests, and the 31 seed artifacts are unchanged.

@@ -50,6 +50,8 @@ A bundle is compiled at one time and executed at another; in between, the base r
 
 ## 5. Shared contracts and governance lock
 
+> **v0.2.1 note:** the shared contracts were replaced by the upstream `0.2.1` five-contract set (`identifier`, `schema-pin`, `authzen-decision`, `problem`, `receipt`) with a single `contracts.lock.json`; see [`schemas/contracts/`](../schemas/contracts/) and the `v0.2.1` entry in [`CHANGELOG.md`](../CHANGELOG.md). The paragraph below records the `v0.2.0` state.
+
 The four lightweight contracts — identity (`urn` + `sha256`), JSON Schema Draft 2020-12 with `schema_version` and a pinned raw URL, AuthZEN 1.0 decisions with RFC 9457/6750 errors, and the common receipt envelope — are published in [`schemas/contracts/`](../schemas/contracts/) with a sha256 lock and a CI check. Governance (dual licence plus REUSE/SPDX, `NOTICE`, DCO 1.1, OIDC trusted publishing instead of a long-lived token, a manual release gate, topics and raw-URL index alignment, errata and dispute handling) is in [`GOVERNANCE.md`](../GOVERNANCE.md). The release is tag `v0.2.0`.
 
 ## What this release deliberately does not do

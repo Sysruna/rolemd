@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | `roles/**`, `overlays/**`, `taxonomies/**`, `disclaimers/**` | CC BY 4.0 | `CC-BY-4.0` |
 | `tools/**`, `spec/**`, `schemas/**`, `.github/**` | Apache License 2.0 | `Apache-2.0` |
-| `docs/**`, root Markdown (`README.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md`, `NOTICE`, `CHANGELOG.md`) | CC BY 4.0 | `CC-BY-4.0` |
+| `docs/**`, root Markdown (`README.md`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `SECURITY.md`, `DISPUTES.md`, `NOTICE`, `CHANGELOG.md`) | CC BY 4.0 | `CC-BY-4.0` |
 
 - Licence texts are in [`LICENSES/`](LICENSES/) under their SPDX file names; the per-path mapping for files without a per-file header is [`.reuse/dep5`](.reuse/dep5) (REUSE specification); [`NOTICE`](NOTICE) restates the map and carries the upstream taxonomy attributions.
 - Why two licences: the Markdown is the product and must be quotable and translatable with attribution (`CC-BY-4.0`), while the schemas and tooling need an explicit patent grant and a warranty disclaimer (`Apache-2.0`).
@@ -50,12 +50,12 @@
 Three indexes describe this project and must agree:
 
 1. **GitHub topics** — `role-definition`, `ai-agents`, `agent-governance`, `agents-md`, `skill-md`, `isco-08`, `isic`, `json-schema`, `markdown`, `open-source`, `permissions`.
-2. **README** — the same capabilities in the same order, each machine-readable artifact linked at a **pinned raw URL** (`https://raw.githubusercontent.com/wgd85/rolemd/v0.2.0/...`).
+2. **README** — the same capabilities in the same order, each machine-readable artifact linked at a **pinned raw URL** (`https://raw.githubusercontent.com/wgd85/rolemd/v0.2.1/...`).
 3. **Machine index** — `spec/v1/*.schema.json` for the artifact shape, `schemas/contracts/` for the cross-project contracts.
 
 ## Shared contracts with the sibling projects
 
-- `schemas/contracts/` publishes four lightweight contracts (identity, decision, problem, receipt), byte-identical to `agentapis`, `vestmd`, `syncdok` and the personal-agent runtime, pinned by sha256 in `schemas/contracts/CONTRACTS.lock.json` and verified by `.github/workflows/contracts.yml`.
+- `schemas/contracts/` publishes five lightweight contracts (identifier, schema-pin, AuthZEN decision, problem, receipt), byte-identical to `agentapis`, `vestmd`, `syncdok`, `fromfive` and the personal-agent runtime, pinned by sha256 in `schemas/contracts/contracts.lock.json` and verified by `.github/workflows/contracts.yml`.
 - A contract change is a new file version plus a new digest, announced across the sibling repositories in one release window. An in-place edit under a published digest breaks every consumer that pinned it.
 - No shared runtime dependency is introduced: contracts are documents and JSON Schemas, not an SDK.
 

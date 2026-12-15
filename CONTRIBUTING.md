@@ -74,7 +74,7 @@ When a composition is over, do not trim the guardrails. In order: move jurisdict
 
 ## 9. Shared contracts
 
-`schemas/contracts/` is shared with the sibling projects and pinned by digest in `schemas/contracts/CONTRACTS.lock.json`.
+`schemas/contracts/` is shared with the sibling projects and pinned by digest in `schemas/contracts/contracts.lock.json`.
 
 - Never edit a contract in place: add a new file version and a new `$id`, update the lock, and state which sibling repositories change in the same window.
 - `.github/workflows/contracts.yml` fails when a contract file changes without the lock being updated. That failure is the point, not an obstacle.
