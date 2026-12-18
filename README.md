@@ -1,13 +1,49 @@
+<p align="center">
+  <img src="./assets/banner.svg" alt="rolemd — Open ROLE.md Specification & Deterministic Guardrail Compiler" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/Sysruna/rolemd/actions/workflows/ci.yml"><img src="https://github.com/Sysruna/rolemd/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/Sysruna/rolemd/actions/workflows/contracts.yml"><img src="https://github.com/Sysruna/rolemd/actions/workflows/contracts.yml/badge.svg" alt="Contracts" /></a>
+  <a href="https://github.com/Sysruna/rolemd/releases/tag/v0.2.2"><img src="https://img.shields.io/badge/Release-v0.2.2-6366f1?style=flat-square" alt="Release v0.2.2" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/Code-Apache_2.0-3b82f6?style=flat-square" alt="Apache-2.0" /></a>
+  <a href="./LICENSE-CONTENT"><img src="https://img.shields.io/badge/Roles%20%26%20Docs-CC--BY--4.0-10b981?style=flat-square" alt="CC-BY-4.0" /></a>
+  <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Index-llms.txt-22d3ee?style=flat-square" alt="llms.txt" /></a>
+</p>
+
 # rolemd — Open Role Specification (`ROLE.md`)
 
-**rolemd** is an open-source, vendor-neutral library of standardized occupation and organizational role specifications (`ROLE.md`) anchored to international statistical taxonomies (**ISCO-08** and **ISIC Rev. 5**).
+**Standardized, compilable occupational roles and jurisdictional guardrails for AI agents — anchored to ISCO-08 and ISIC Rev. 5.**
 
-While the agentic ecosystem already has open standards for tool connectivity (`MCP`), repository coding rules (`AGENTS.md`), reusable task procedures (`SKILL.md`), and inter-agent delegation (`A2A`), there has been no neutral, compilable specification for **professional judgment, authority boundaries, and jurisdictional compliance**. `rolemd` fills that gap.
+While the agentic ecosystem already standardizes tool calls (`MCP`), coding conventions (`AGENTS.md`), and task procedures (`SKILL.md`), there has been no neutral specification for **professional judgment, authority ceilings, and legal compliance**. `rolemd` compiles base professions with industry, country, and operations overlays into a token-budgeted bundle whose safety constraints can **only tighten**.
 
-- **Current release:** [`v0.2.2`](https://github.com/Sysruna/rolemd/releases/tag/v0.2.2) — 31 seed artifacts, dual licence with REUSE/SPDX mapping, shared contracts `0.2.2` (five schemas and one digest lock), packaging metadata and a `DISPUTES.md` alongside `GOVERNANCE.md`.
-- **Scope of `v0.2.2`:** closing patch. The shared contracts move to the upstream `0.2.2` set byte for byte, `disclaimers/*.md` are declared as package data, and the ecosystem list is corrected; runtime code (the validator, the compiler and the HTTP API) is unchanged (see [What `v0.2.2` changes](#what-v022-changes)).
-- **Scope of `v0.2.1`:** hotfix release. The shared contracts are replaced with the upstream `0.2.1` set byte for byte, and packaging plus dispute policy are added.
-- **Scope of `v0.2.0`:** documentation, JSON Schema and governance. The validator and compiler keep the same commands.
+### Why `rolemd` vs. Ad-Hoc System Prompts?
+
+| Without `rolemd` | With `rolemd` (`ROLE.md`) |
+| :--- | :--- |
+| Prompts mix persona fluff with critical prohibitions | **Dual-layer format**: strict YAML policy frontmatter + structured judgment Markdown |
+| Overlays accidentally relax risk or autonomy limits | **Monotonic security merge**: `max(risk_tier)`, `min(autonomy)`, `intersection(permit)`, `union(forbid)` |
+| Prompts bloat past context budgets & drift undetected | **150-line token ceiling**, stale-key failure, and SHA-256 `urn` digest pinning (`--emit-digest`) |
+| Tied to a single framework | **Exports cleanly** to `SKILL.md` and `AGENTS.md` (frontmatter stripped by default) |
+
+### Architecture: Orthogonal Monotonic Composition
+
+```mermaid
+flowchart LR
+  B["Base Role
+(ISCO-08 / roles/global)"] --> M["Monotonic Merge Compiler
+(tools/compiler/compile_role.py)"]
+  I["Industry Overlay
+(ISIC Rev. 5)"] --> M
+  J["Jurisdiction Overlay
+(KR · US · EU Statutes)"] --> M
+  O["Operations Overlays
+(Desktop · Secret · Watch)"] --> M
+  M --> OUT["Compiled ROLE.md / SKILL.md
+(<=150 Lines + SHA-256 URN)"]
+```
+
+- **Current release:** [`v0.2.2`](https://github.com/Sysruna/rolemd/releases/tag/v0.2.2) — 31 seed artifacts (16 base roles, 4 industries, 3 jurisdictions, 8 operations overlays), dual licence with REUSE/SPDX mapping, shared contracts `0.2.2`, packaging metadata and `DISPUTES.md`. (See [What `v0.2.2` changes](#what-v022-changes) and [machine-readable `llms.txt`](./llms.txt).)
 
 ## Key Design Principles
 
@@ -131,12 +167,15 @@ LICENSES/                # Apache-2.0, CC-BY-4.0, CC0-1.0 texts (REUSE)
 
 ## Part of the Open AI Agent Stack ([Sysruna](https://github.com/Sysruna))
 
-- **`rolemd`** — Portable `ROLE.md` job & capability specs
-- **[`vestmd`](https://github.com/Sysruna/vestmd)** — `VEST.md` JIT least-privilege delegation & parameter guards
-- **[`syncdok`](https://github.com/Sysruna/syncdok)** — ToS-safe agent docking hub for one owner: many agent vendors, one owner, every adapter inside the providers' terms
-- **[`fromfive`](https://github.com/Sysruna/fromfive)** — Five-minute, zero-token watch loop that consumes the SyncDok `/v2/pulse` wire schema
-- **[`agentapis`](https://github.com/Sysruna/agentapis)** — Verified registry of agent-allowed APIs, MCP servers & x402 endpoints
-- **[`vroker`](https://github.com/Sysruna/vroker)** — Open sourcing, barter (pumasi) and escrow protocol: agents take, inspect and settle work in paid, donated or bartered form
+Every Sysruna block works independently and links cleanly via shared `v0.2.2` contracts (see [`llms.txt`](./llms.txt) for AI indexing):
+
+- **[`ufq-id`](https://github.com/Sysruna/ufq-id)** — Post-quantum ephemeral agent identity (`ML-KEM-768` TOFU + `BLAKE3` ratchet + Redis Lua CAS)
+- **[`rolemd`](https://github.com/Sysruna/rolemd)** — Portable `ROLE.md` job profiles, monotonic safety merge & `SKILL.md` / `AGENTS.md` compiler
+- **[`vestmd`](https://github.com/Sysruna/vestmd)** — `VEST.md` JIT least-privilege delegation, AuthZEN 1.0 & confused-deputy parameter guards
+- **[`agentapis`](https://github.com/Sysruna/agentapis)** — Machine-readable catalog of agent-allowed APIs, MCP servers & x402 endpoints
+- **[`syncdok`](https://github.com/Sysruna/syncdok)** — ToS-safe multi-agent docking hub uniting CLI agents, BYOK APIs & local models for one owner
+- **[`fromfive`](https://github.com/Sysruna/fromfive)** — Standalone personal AI staff & zero-token 5-minute pulse watcher with hard cost circuit breakers
+- **[`vroker`](https://github.com/Sysruna/vroker)** — Open `VROKER.md` protocol for agent sourcing, barter credits & deterministic milestone escrow
 
 ## Contributing
 

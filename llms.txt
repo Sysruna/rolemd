@@ -1,0 +1,28 @@
+# rolemd (ROLE.md)
+
+> Open-source, vendor-neutral specification and deterministic compiler for AI agent occupational roles, authority boundaries, and jurisdictional compliance anchored to ISCO-08 and ISIC Rev. 5.
+
+`rolemd` defines a dual-layer `ROLE.md` format (normative YAML frontmatter + judgment heuristics Markdown) and orthogonally composes canonical base roles with ISIC Rev. 5 industry overlays, KR/US/EU jurisdiction overlays, and organization-neutral operations overlays under a strict **monotonic security merge** (`risk_tier = max`, `autonomy_level = min`, `forbid = union`, `permit = intersection`).
+
+## Key Features & Facts
+
+- Version: `v0.2.2` (31 seed artifacts: 16 base roles across ISCO-08, 4 industries, 3 jurisdictions, 8 operations overlays)
+- Portability: Compiles to bounded <=150-line bundles, exports to `SKILL.md` and `AGENTS.md`, and emits `urn` + `sha256` digest pins (`--emit-digest`)
+- Zero-trust CI validation: Blocks hidden Unicode Tags (`U+E0000-U+E007F`), BiDi overrides, HTML comments, external Markdown image URLs, and stale overlay keys
+- Dual license: Apache-2.0 for code/schemas/tooling (`tools/`, `spec/`, `schemas/`), CC-BY-4.0 for `ROLE.md` / overlays / docs
+
+## Quickstart Commands
+
+- Validate catalog: `python3 tools/validator/validate.py`
+- Compile role bundle: `python3 tools/compiler/compile_role.py --role roles/global/2-professionals/2512/software-developer/ROLE.md --industry overlays/industries/L/64/finance-fintech-insurance.overlay.md --jurisdiction overlays/jurisdictions/kr/2/kr-regulated-general.overlay.md --format rolemd`
+- Export to `SKILL.md`: `python3 tools/compiler/compile_role.py --role roles/global/2-professionals/2512/software-developer/ROLE.md --format skillmd`
+
+## Canonical Docs & Schemas
+
+- [SPEC.md](https://github.com/Sysruna/rolemd/blob/main/spec/v1/SPEC.md): Open Role Specification v1.0
+- [role.schema.json](https://github.com/Sysruna/rolemd/blob/main/spec/v1/role.schema.json): JSON Schema for ROLE.md frontmatter
+- [overlay.schema.json](https://github.com/Sysruna/rolemd/blob/main/spec/v1/overlay.schema.json): JSON Schema for industry/jurisdiction/operations overlays
+- [CLI_SPEC_v0.2.md](https://github.com/Sysruna/rolemd/blob/main/docs/CLI_SPEC_v0.2.md): CLI interface, exports, and exit codes
+- [TOKEN_BUDGET_LINTER.md](https://github.com/Sysruna/rolemd/blob/main/docs/TOKEN_BUDGET_LINTER.md): 150-line budget linter rules
+- [DIGEST_AND_PINNING.md](https://github.com/Sysruna/rolemd/blob/main/docs/DIGEST_AND_PINNING.md): SHA-256 pinning and TOCTOU prevention
+- [CONTRACTS.md](https://github.com/Sysruna/rolemd/blob/main/docs/CONTRACTS.md): Sysruna shared contracts `0.2.2`

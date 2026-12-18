@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 340" width="1280" height="340" role="img" aria-label="rolemd - Open ROLE.md Specification &amp; Deterministic Guardrail Compiler">
+  <defs>
+    <linearGradient id="bg-rolemd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050811"/>
+      <stop offset="55%" stop-color="#0A1120"/>
+      <stop offset="100%" stop-color="#070D19"/>
+    </linearGradient>
+    <linearGradient id="acc-rolemd" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <radialGradient id="glowL-rolemd" cx="18%" cy="50%" r="44%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowR-rolemd" cx="90%" cy="20%" r="40%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid-rolemd" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-opacity="0.42" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1280" height="340" rx="18" fill="url(#bg-rolemd)"/>
+  <rect width="1280" height="340" rx="18" fill="url(#grid-rolemd)"/>
+  <rect width="1280" height="340" rx="18" fill="url(#glowL-rolemd)"/>
+  <rect width="1280" height="340" rx="18" fill="url(#glowR-rolemd)"/>
+  <rect x="1.5" y="1.5" width="1277" height="337" rx="17" fill="none" stroke="url(#acc-rolemd)" stroke-opacity="0.35" stroke-width="2"/>
+
+  <g transform="translate(64, 58)">
+    <rect width="224" height="224" rx="28" fill="#0B1324" stroke="url(#acc-rolemd)" stroke-opacity="0.58" stroke-width="2"/>
+    <circle cx="112" cy="112" r="82" fill="#818CF8" fill-opacity="0.06"/>
+    <g transform="translate(52, 52)">
+      <rect x="20" y="12" width="80" height="96" rx="10" fill="none" stroke="url(#acc-rolemd)" stroke-width="5"/>
+        <path d="M38 40 H82 M38 60 H82 M38 80 H64" stroke="#A5B4FC" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="92" cy="88" r="18" fill="#0B1324" stroke="#818CF8" stroke-width="4"/>
+        <path d="M84 88 L90 94 L101 82" fill="none" stroke="#34D399" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <g transform="translate(340, 62)">
+    <rect width="347" height="28" rx="6" fill="#818CF8" fill-opacity="0.12" stroke="#818CF8" stroke-opacity="0.42"/>
+    <text x="14" y="19" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.2" fill="#818CF8">SYSRUNA STACK · GOVERNANCE &amp; POLICY</text>
+  </g>
+
+  <text x="340" y="156" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.2" fill="#F8FAFC">rolemd</text>
+  <text x="340" y="204" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="400" fill="#94A3B8">Open ROLE.md Specification &amp; Deterministic Guardrail Compiler</text>
+
+  <g>
+    <g transform="translate(340, 246)">
+      <rect width="84" height="30" rx="15" fill="#0F172A" fill-opacity="0.92" stroke="#818CF8" stroke-opacity="0.48" stroke-width="1.2"/>
+      <text x="42.0" y="20" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">ISCO-08</text>
+    </g>
+    <g transform="translate(434, 246)">
+      <rect width="111" height="30" rx="15" fill="#0F172A" fill-opacity="0.92" stroke="#818CF8" stroke-opacity="0.48" stroke-width="1.2"/>
+      <text x="55.5" y="20" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">ISIC Rev. 5</text>
+    </g>
+    <g transform="translate(555, 246)">
+      <rect width="143" height="30" rx="15" fill="#0F172A" fill-opacity="0.92" stroke="#818CF8" stroke-opacity="0.48" stroke-width="1.2"/>
+      <text x="71.5" y="20" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">Monotonic Merge</text>
+    </g>
+    <g transform="translate(708, 246)">
+      <rect width="143" height="30" rx="15" fill="#0F172A" fill-opacity="0.92" stroke="#818CF8" stroke-opacity="0.48" stroke-width="1.2"/>
+      <text x="71.5" y="20" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">SKILL.md Export</text>
+    </g>
+    <g transform="translate(861, 246)">
+      <rect width="96" height="30" rx="15" fill="#0F172A" fill-opacity="0.92" stroke="#818CF8" stroke-opacity="0.48" stroke-width="1.2"/>
+      <text x="48.0" y="20" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#E2E8F0" text-anchor="middle">CC-BY-4.0</text>
+    </g>
+  </g>
+
+  <g opacity="0.28" stroke="url(#acc-rolemd)" stroke-width="1.5" fill="none">
+    <path d="M 1150 0 L 1150 54 L 1204 108 L 1280 108"/>
+    <path d="M 1196 340 L 1196 282 L 1240 238 L 1280 238"/>
+    <circle cx="1204" cy="108" r="4" fill="#818CF8"/>
+    <circle cx="1240" cy="238" r="4" fill="#6366F1"/>
+  </g>
+</svg>
