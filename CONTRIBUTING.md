@@ -33,7 +33,7 @@ AI drafting assistance is permitted, but every contributor must disclose AI usag
 ## 4. Sparse Checkout (For Large-Scale Work)
 
 ```bash
-git clone --filter=blob:none --sparse https://github.com/wgd85/rolemd.git
+git clone --filter=blob:none --sparse https://github.com/Sysruna/rolemd.git
 cd rolemd
 git sparse-checkout set spec taxonomies tools roles/global/2-professionals/2512
 ```

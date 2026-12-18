@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: rolemd
-Upstream-Contact: https://github.com/wgd85/rolemd/issues
-Source: https://github.com/wgd85/rolemd
+Upstream-Contact: https://github.com/Sysruna/rolemd/issues
+Source: https://github.com/Sysruna/rolemd
 
 Files: *
 Copyright: 2026 rolemd Contributors

@@ -50,7 +50,7 @@
 Three indexes describe this project and must agree:
 
 1. **GitHub topics** — `role-definition`, `ai-agents`, `agent-governance`, `agents-md`, `skill-md`, `isco-08`, `isic`, `json-schema`, `markdown`, `open-source`, `permissions`.
-2. **README** — the same capabilities in the same order, each machine-readable artifact linked at a **pinned raw URL** (`https://raw.githubusercontent.com/wgd85/rolemd/v0.2.2/...`).
+2. **README** — the same capabilities in the same order, each machine-readable artifact linked at a **pinned raw URL** (`https://raw.githubusercontent.com/Sysruna/rolemd/v0.2.2/...`).
 3. **Machine index** — `spec/v1/*.schema.json` for the artifact shape, `schemas/contracts/` for the cross-project contracts.
 
 ## Shared contracts with the sibling projects

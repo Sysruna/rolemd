@@ -48,7 +48,9 @@ def load_catalog():
 
 
 ROLES, INDUSTRIES, JURISDICTIONS, OPERATIONS = load_catalog()
-RELEASE_TAG = "v0.2.0-alpha"
+MAX_BODY_BYTES = 262144
+COMPILE_CACHE = {}
+RELEASE_TAG = "v0.2.2"
 
 
 class RoleMDHandler(BaseHTTPRequestHandler):
@@ -67,6 +69,12 @@ class RoleMDHandler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         qs = parse_qs(parsed.query)
 
+        if parsed.path == "/healthz":
+            return self._send_json(200, {"ok": True, "status": "alive", "service": "rolemd-api"})
+        if parsed.path == "/readyz":
+            return self._send_json(200, {"ok": True, "status": "ready", "roles": len(ROLES)})
+        if parsed.path == "/.well-known/sysruna-service.json":
+            return self._send_json(200, {"service_urn": f"urn:x-sysruna:service:rolemd@{RELEASE_TAG}", "version": RELEASE_TAG, "contracts_version": "0.3.0"})
         if parsed.path == "/v1/health":
             return self._send_json(
                 200,
@@ -143,6 +151,8 @@ class RoleMDHandler(BaseHTTPRequestHandler):
 
         try:
             length = int(self.headers.get("Content-Length", "0"))
+        if length > MAX_BODY_BYTES:
+            return self._send_json(413, {"type": "urn:x-sysruna:problem:payload-too-large", "title": "Payload Too Large", "status": 413, "retryable": False})
             req_body = json.loads(self.rfile.read(length).decode("utf-8"))
         except Exception:
             return self._send_json(400, {"ok": False, "error": "invalid_json"})

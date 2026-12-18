@@ -34,12 +34,12 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/wgd85/rolemd"
-Repository = "https://github.com/wgd85/rolemd"
-Changelog = "https://github.com/wgd85/rolemd/blob/main/CHANGELOG.md"
-Governance = "https://github.com/wgd85/rolemd/blob/main/GOVERNANCE.md"
-Disputes = "https://github.com/wgd85/rolemd/blob/main/DISPUTES.md"
-Security = "https://github.com/wgd85/rolemd/blob/main/SECURITY.md"
+Homepage = "https://github.com/Sysruna/rolemd"
+Repository = "https://github.com/Sysruna/rolemd"
+Changelog = "https://github.com/Sysruna/rolemd/blob/main/CHANGELOG.md"
+Governance = "https://github.com/Sysruna/rolemd/blob/main/GOVERNANCE.md"
+Disputes = "https://github.com/Sysruna/rolemd/blob/main/DISPUTES.md"
+Security = "https://github.com/Sysruna/rolemd/blob/main/SECURITY.md"
 
 # The console script is a direct alias of the deterministic compiler that already
 # exists in the checkout: `rolemd --role ... --format ...`. The `v0.2` command

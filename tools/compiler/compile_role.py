@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Deterministic monotonic compiler for ROLE.md + industry/jurisdiction overlays."""
 import argparse
+import copy
+import hashlib
 import json
 import sys
 from pathlib import Path
 import yaml
+
+class RoleSchemaError(ValueError):
+    """Raised on invalid ROLE.md / overlay schema."""
+
 
 RISK_ORDER = {"low": 0, "medium": 1, "high": 2, "critical": 3}
 RISK_BY_VAL = {v: k for k, v in RISK_ORDER.items()}
@@ -38,7 +44,11 @@ def parse_md_with_frontmatter(path: Path):
 
 
 def monotonic_merge(base_fm: dict, overlays: list[tuple[dict, str]]) -> dict:
-    merged = json.loads(json.dumps(base_fm))
+    merged = copy.deepcopy(base_fm)
+    if merged.get("risk_tier") not in RISK_ORDER:
+        raise RoleSchemaError(f"Unknown risk_tier: {merged.get('risk_tier')}")
+    if merged.get("autonomy_level") not in AUTONOMY_ORDER:
+        raise RoleSchemaError(f"Unknown autonomy_level: {merged.get('autonomy_level')}")
     risk = RISK_ORDER[merged["risk_tier"]]
     autonomy = AUTONOMY_ORDER[merged["autonomy_level"]]
 
@@ -57,7 +67,7 @@ def monotonic_merge(base_fm: dict, overlays: list[tuple[dict, str]]) -> dict:
         ov_pol = ov_fm["policies"]
         forbid |= set(ov_pol.get("forbid_add", []))
         hitl_gates |= set(ov_pol.get("hitl_gates_add", []))
-        if "permit_restrict" in ov_pol and ov_pol["permit_restrict"]:
+        if ov_pol.get("permit_restrict") is not None:
             permit &= set(ov_pol["permit_restrict"])
 
         reg_tags |= set(ov_fm.get("regulatory_tags", []))

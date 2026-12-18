@@ -4,7 +4,6 @@ import json
 import re
 import sys
 from pathlib import Path
-import yaml
 from jsonschema import Draft202012Validator
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -36,13 +35,10 @@ def check_hygiene(path: Path, max_lines: int) -> list[str]:
         cp = ord(ch)
         if 0xE0000 <= cp <= 0xE007F:
             errs.append(f"{path.relative_to(REPO_ROOT)}: forbidden Unicode Tag char U+{cp:04X} at offset {idx}")
-            break
         if cp in BIDI_CHARS:
             errs.append(f"{path.relative_to(REPO_ROOT)}: forbidden BiDi control char U+{cp:04X} at offset {idx}")
-            break
         if cp in ZERO_WIDTH_CHARS:
             errs.append(f"{path.relative_to(REPO_ROOT)}: forbidden zero-width char U+{cp:04X} at offset {idx}")
-            break
 
     if "<!--" in raw:
         errs.append(f"{path.relative_to(REPO_ROOT)}: forbidden HTML comment ('<!--') detected")
@@ -89,9 +85,10 @@ def main() -> int:
         if code not in isco_data["unit_groups"]:
             errors.append(f"{rf.relative_to(REPO_ROOT)}: unknown ISCO-08 code '{code}'")
 
-        # 6 mandatory sections
+        # 6 mandatory sections (anchored line heading outside code blocks)
+        body_no_code = re.sub(r"```[\s\S]*?```", "", body)
         for sec in REQUIRED_SECTIONS:
-            if sec not in body:
+            if not re.search(rf"^{re.escape(sec)}\s*$", body_no_code, re.MULTILINE):
                 errors.append(f"{rf.relative_to(REPO_ROOT)}: missing mandatory section '{sec}'")
 
         # Disclaimers must exist
