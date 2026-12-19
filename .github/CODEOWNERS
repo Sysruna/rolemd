@@ -1,8 +1,8 @@
 # Default ownership (Day 1-15 founding maintainer; expand to SIG teams as community grows)
-* @wgd85
+* @Sysruna/maintainers
 
 # Core specification, tooling, and CI security gates
-/spec/ @wgd85
-/tools/ @wgd85
-/.github/workflows/ @wgd85
-/disclaimers/ @wgd85
+/spec/ @Sysruna/maintainers
+/tools/ @Sysruna/maintainers
+/.github/workflows/ @Sysruna/maintainers
+/disclaimers/ @Sysruna/maintainers
