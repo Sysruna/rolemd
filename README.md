@@ -187,3 +187,14 @@ All contributions require a Developer Certificate of Origin sign-off (`git commi
 - **Role and overlay Markdown, taxonomy crosswalks, disclaimers** (`roles/`, `overlays/`, `taxonomies/`, `disclaimers/`): **CC-BY-4.0** — [`LICENSE-CONTENT`](LICENSE-CONTENT), [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt)
 - **Documentation** (`docs/`, root Markdown): **CC-BY-4.0**
 - Per-path mapping: [`.reuse/dep5`](.reuse/dep5) (REUSE specification) and [`NOTICE`](NOTICE), which also carries the upstream ISCO-08, ISIC Rev. 5, ESCO and O*NET attributions.
+
+<!-- sysruna-ecosystem-v022 -->
+## Sysruna Agent-Native Control Plane (`v0.2.2`)
+
+This repository is part of the modular, standalone-first **[Sysruna](https://github.com/Sysruna)** ecosystem (`Apache-2.0`, byte-pinned `v0.2.2` Draft 2020-12 JSON Schema contracts, stateless MCP `2026-07-28`):
+
+- **Identity & Secrets**: [`ufq-id`](https://github.com/Sysruna/ufq-id) · [`safedok`](https://github.com/Sysruna/safedok) · [`sigpass`](https://github.com/Sysruna/sigpass)
+- **Governance & Discovery**: [`rolemd`](https://github.com/Sysruna/rolemd) · [`vestmd`](https://github.com/Sysruna/vestmd) · [`agentapis`](https://github.com/Sysruna/agentapis) · [`toolskim`](https://github.com/Sysruna/toolskim)
+- **Memory & Routing**: [`memseal`](https://github.com/Sysruna/memseal) · [`wayve`](https://github.com/Sysruna/wayve) · [`fromfive`](https://github.com/Sysruna/fromfive)
+- **Execution, Browser, Voice & HITL**: [`kaged`](https://github.com/Sysruna/kaged) · [`leowser`](https://github.com/Sysruna/leowser) · [`clearsip`](https://github.com/Sysruna/clearsip) · [`knokup`](https://github.com/Sysruna/knokup)
+- **Orchestration & Settlement**: [`ereon`](https://github.com/Sysruna/ereon) · [`syncdok`](https://github.com/Sysruna/syncdok) · [`relaypad`](https://github.com/Sysruna/relaypad) · [`vroker`](https://github.com/Sysruna/vroker)
