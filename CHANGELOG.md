@@ -1,5 +1,11 @@
 # Changelog
 
+
+## [1.2.0] - 2026-12-24
+
+- RFC-001 (v2) `RELEASE_TAG = v1.2.0` and enriched `POST /v1/compile` returning `role_digest`, `intent_tags`, and `forbidden_actions` for one-click friend onboarding and `router_classified` group routing.
+- Synced `schemas/contracts/contracts.lock.json` with RFC-001 (v2) `v0.3.0` wire schemas (base `0.2.2` contracts unchanged).
+
 ## [0.2.2-ecosystem] - 2026-12-22
 - Synchronized `README.md` with the 18-module `Sysruna` Agent-Native Control Plane (`toolskim`, `memseal`, `sigpass`, `clearsip`).
 

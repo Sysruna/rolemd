@@ -50,7 +50,7 @@ def load_catalog():
 ROLES, INDUSTRIES, JURISDICTIONS, OPERATIONS = load_catalog()
 MAX_BODY_BYTES = 262144
 COMPILE_CACHE = {}
-RELEASE_TAG = "v0.2.2"
+RELEASE_TAG = "v1.2.0"
 
 
 class RoleMDHandler(BaseHTTPRequestHandler):
@@ -212,6 +212,9 @@ class RoleMDHandler(BaseHTTPRequestHandler):
                 "release_tag": RELEASE_TAG,
                 "format": fmt,
                 "cache_key": cache_key,
+                "role_digest": cache_key,
+                "intent_tags": sorted(set(str(t) for t in (merged_fm.get("taxonomy", {}).get("tags") or [merged_fm.get("name", role_key)]))),
+                "forbidden_actions": list((merged_fm.get("policies") or {}).get("forbidden_actions") or (merged_fm.get("guardrails") or {}).get("forbid") or []),
                 "role_id": merged_fm["role_id"],
                 "risk_tier": merged_fm["risk_tier"],
                 "autonomy_level": merged_fm["autonomy_level"],

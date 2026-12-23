@@ -26,3 +26,6 @@
 - [TOKEN_BUDGET_LINTER.md](https://github.com/Sysruna/rolemd/blob/main/docs/TOKEN_BUDGET_LINTER.md): 150-line budget linter rules
 - [DIGEST_AND_PINNING.md](https://github.com/Sysruna/rolemd/blob/main/docs/DIGEST_AND_PINNING.md): SHA-256 pinning and TOCTOU prevention
 - [CONTRACTS.md](https://github.com/Sysruna/rolemd/blob/main/docs/CONTRACTS.md): Sysruna shared contracts `0.2.2`
+
+## RFC-001 (v2) — v1.2.0
+- RFC-001 (v2) `RELEASE_TAG = v1.2.0` and enriched `POST /v1/compile` returning `role_digest`, `intent_tags`, and `forbidden_actions` for one-click friend onboarding and `router_classified` group routing.
