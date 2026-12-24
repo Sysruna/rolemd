@@ -202,3 +202,7 @@ This repository is part of the modular, standalone-first **[Sysruna](https://git
 ## RFC-001 (v2) Compatibility (`v1.2.0`)
 
 RFC-001 (v2) `RELEASE_TAG = v1.2.0` and enriched `POST /v1/compile` returning `role_digest`, `intent_tags`, and `forbidden_actions` for one-click friend onboarding and `router_classified` group routing.
+
+---
+
+Homepage: https://www.sysruna.com
