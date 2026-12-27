@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sysruna-rolemd"
-version = "0.2.2"
+version = "1.3.0"
 description = "Open, vendor-neutral ROLE.md specifications for professional judgment, authority boundaries and jurisdictional compliance."
 readme = "README.md"
 license = { text = "Apache-2.0" }

@@ -62,12 +62,12 @@ flowchart LR
 5. **Dual License**: Code, schemas, and tooling are **Apache-2.0** ([LICENSE](LICENSE)); role and overlay Markdown content is **CC-BY-4.0** ([LICENSE-CONTENT](LICENSE-CONTENT)). Licence texts live in [`LICENSES/`](LICENSES/), the per-path mapping in [`.reuse/dep5`](.reuse/dep5) (REUSE), and the attributions in [`NOTICE`](NOTICE).
 6. **Portable output (`v0.2`)**: one compiled bundle, two ecosystem exports (`rolemd export --to agents-md|skill-md`, frontmatter stripped by default), a **150-line token-budget ceiling** on the compiled output, **stale overlay keys are a validation failure**, and `rolemd compile --emit-digest` pins a bundle by `urn` + `sha256` so a consumer can close the TOCTOU gap between review and execution.
 
-## Seed Catalog (v0.2.0, 31 Artifacts)
+## Catalog (v1.3.0, 49 Artifacts — originally seeded at v0.2.0 with 31)
 
-- **16 Base Roles** covering all 5 organizational layers (`executive`, `department`, `practitioner`, `specialist`, `oversight`) and all 4 risk tiers (`low`, `medium`, `high`, `critical`).
+- **24 Base Roles** covering all 5 organizational layers (`1-managers: 5`, `2-professionals: 15`, `3-technicians: 4`) covering all (`executive`, `department`, `practitioner`, `specialist`, `oversight`) and all 4 risk tiers (`low`, `medium`, `high`, `critical`).
 - **4 Industry Overlays** (ISIC Rev. 5): Section `G`/Division `47` (Retail store operations, POS & procurement), Section `K` (Software/IT/Computing), Section `L` (Finance/Fintech/Insurance), Section `R` (Human Health/Healthcare).
 - **3 Jurisdiction Overlays**: `KR` (South Korea), `US` (United States), `EU` (European Union).
-- **8 Operations Overlays** (`overlays/operations/`, organisation-neutral): watch-loop integrity, watch credential fallback & report budget, multi-channel acknowledgement discipline, shared desktop contention guard, non-blocking watchdog & handoff, session isolation & secret hygiene, public artifact sanitization gate, payload budget & UI fallback.
+- **12 Operations Overlays** (`overlays/operations/`, organisation-neutral — 19/19 overlays score `100/100` on linter): watch-loop integrity, watch credential fallback & report budget, multi-channel acknowledgement discipline, shared desktop contention guard, non-blocking watchdog & handoff, session isolation & secret hygiene, public artifact sanitization gate, payload budget & UI fallback.
 
 ### What `v0.2.2` changes
 
