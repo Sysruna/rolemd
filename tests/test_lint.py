@@ -55,5 +55,39 @@ class TestRolemdLint(unittest.TestCase):
         self.assertEqual(sorted(ov["ssh"]), ["a.md", "b.md"])
 
 
+    def test_numbered_and_prefixed_guardrail_headings_match(self):
+        for heading in ("## 1. Statutory & Regulatory Guardrails", "## Domain Guardrails & Delta Rules", "## 3. Authority Boundaries & Guardrails"):
+            doc = f"""---
+name: sample-overlay
+description: Overlay verifying numbered and prefixed guardrail headings.
+triggers: [compliance]
+---
+
+# Sample Overlay
+
+{heading}
+- Follow documented policy.
+"""
+            r = lint_text(doc, path="ov.md", artifact="skill-md", strict=True)
+            self.assertEqual(r.score, 100, heading)
+            self.assertEqual(r.warnings, [], heading)
+
+    def test_heading_without_guardrail_keyword_still_warns(self):
+        doc = """---
+name: plain-doc
+description: Document intentionally missing any guardrail heading or keyword.
+triggers: [notes]
+---
+
+# Plain Doc
+
+## Summary
+- General background information only.
+"""
+        r = lint_text(doc, path="plain.md", artifact="skill-md", strict=False)
+        self.assertEqual(r.score, 80)
+        self.assertTrue(any("guardrails" in w.lower() for w in r.warnings))
+
+
 if __name__ == "__main__":
     unittest.main()

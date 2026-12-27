@@ -11,9 +11,10 @@ class TestRolemdTriage(unittest.TestCase):
     def test_analyzes_live_rolemd_repository(self):
         root = Path(__file__).resolve().parents[1]
         rep = analyze_repo(root)
-        self.assertGreaterEqual(rep["totalRoles"], 20)
+        self.assertGreaterEqual(rep["totalRoles"], 24)
         self.assertGreaterEqual(rep["totalOverlays"], 15)
-        self.assertIn("3-technicians", rep["thinIscoGroups"])
+        self.assertNotIn("3-technicians", rep["thinIscoGroups"])
+        self.assertGreaterEqual(rep["iscoGroups"]["3-technicians"], 4)
         md = render_markdown(rep)
         self.assertIn("ISCO-08 Major Group Coverage", md)
 

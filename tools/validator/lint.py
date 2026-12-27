@@ -19,7 +19,7 @@ SECRET_RE = re.compile(
     r"\b(?:sk-[A-Za-z0-9_-]{12,}|ghp_[A-Za-z0-9]{16,}|github_pat_[A-Za-z0-9_]{16,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{20,}|glpat-[A-Za-z0-9_-]{16,})\b"
 )
 TRIGGER_SECTION_RE = re.compile(r"(?im)^(?:triggers?|when\s+to\s+use|scope|activation)\b|^#+\s*(?:triggers?|when\s+to\s+use|발동|사용\s*시점|적용\s*범위)")
-GUARDRAIL_RE = re.compile(r"(?im)^#+\s*(?:guardrails?|constraints?|boundaries|non-?goals?|forbidden|safety|금지|제한|보안|경계)|\b(?:must\s+not|never\s+|fail-?closed|deny\s+by\s+default)\b")
+GUARDRAIL_RE = re.compile(r"(?im)^#+\s*(?:\d+[.)]\s*)?[^\n#]*\b(?:guardrails?|constraints?|boundaries|non-?goals?|forbidden|safety)\b|^#+\s*(?:\d+[.)]\s*)?[^\n#]*(?:금지|제한|보안|경계)|\b(?:must\s+not|never\s+|fail-?closed|deny\s+by\s+default)\b")
 
 
 @dataclass

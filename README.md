@@ -43,7 +43,7 @@ flowchart LR
 (<=150 Lines + SHA-256 URN)"]
 ```
 
-- **Current release:** [`v1.2.0`](https://github.com/Sysruna/rolemd/releases/tag/v1.2.0) — 46 artifacts (21 base roles, 4 industries, 3 jurisdictions, 12 operations overlays, 6 disclaimers), dual licence with REUSE/SPDX mapping, shared contracts `0.2.2`, weekly triage, token-budget linter, and [machine-readable `llms.txt`](./llms.txt). (Contract specs below remain pinned to [`v0.2.2`](https://github.com/Sysruna/rolemd/releases/tag/v0.2.2).)
+- **Current release:** [`v1.2.0`](https://github.com/Sysruna/rolemd/releases/tag/v1.2.0) — 49 artifacts (24 base roles, 4 industries, 3 jurisdictions, 12 operations overlays, 6 disclaimers), dual licence with REUSE/SPDX mapping, shared contracts `0.2.2`, weekly triage, token-budget linter, and [machine-readable `llms.txt`](./llms.txt). (Contract specs below remain pinned to [`v0.2.2`](https://github.com/Sysruna/rolemd/releases/tag/v0.2.2).)
 
 ## Key Design Principles
 
