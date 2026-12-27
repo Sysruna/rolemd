@@ -6,7 +6,7 @@
 
 ## Key Features & Facts
 
-- Version: `v0.2.2` (31 seed artifacts: 16 base roles across ISCO-08, 4 industries, 3 jurisdictions, 8 operations overlays)
+- Version: `v1.3.0` (49 artifacts: 24 base roles across ISCO-08 `1-managers`/`2-professionals`/`3-technicians` — zero thin groups — 4 industries, 3 jurisdictions, 12 operations overlays, 6 disclaimers; 19/19 overlays lint 100/100)
 - Portability: Compiles to bounded <=150-line bundles, exports to `SKILL.md` and `AGENTS.md`, and emits `urn` + `sha256` digest pins (`--emit-digest`)
 - Zero-trust CI validation: Blocks hidden Unicode Tags (`U+E0000-U+E007F`), BiDi overrides, HTML comments, external Markdown image URLs, and stale overlay keys
 - Dual license: Apache-2.0 for code/schemas/tooling (`tools/`, `spec/`, `schemas/`), CC-BY-4.0 for `ROLE.md` / overlays / docs
@@ -29,3 +29,7 @@
 
 ## RFC-001 (v2) — v1.2.0
 - RFC-001 (v2) `RELEASE_TAG = v1.2.0` and enriched `POST /v1/compile` returning `role_digest`, `intent_tags`, and `forbidden_actions` for one-click friend onboarding and `router_classified` group routing.
+
+## v1.3.0 Updates
+- Added 3 `3-technicians` roles (`ISCO-08` `3511`, `3512`, `3514`): `ict-operations-monitor`, `release-verification-technician`, `access-permission-audit-technician`.
+- Upgraded all 19/19 overlays to 100/100 lint score (YAML frontmatter unchanged), relaxed `GUARDRAIL_RE` for numbered/prefixed headings, and enabled body-bullet trigger overlap checks in `tools/validator/lint.py`.

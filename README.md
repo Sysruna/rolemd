@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/Sysruna/rolemd/actions/workflows/ci.yml"><img src="https://github.com/Sysruna/rolemd/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://github.com/Sysruna/rolemd/actions/workflows/contracts.yml"><img src="https://github.com/Sysruna/rolemd/actions/workflows/contracts.yml/badge.svg" alt="Contracts" /></a>
-  <a href="https://github.com/Sysruna/rolemd/releases/tag/v1.2.0"><img src="https://img.shields.io/badge/Release-v1.2.0-6366f1?style=flat-square" alt="Release v1.2.0" /></a>
+  <a href="https://github.com/Sysruna/rolemd/releases/tag/v1.3.0"><img src="https://img.shields.io/badge/Release-v1.3.0-6366f1?style=flat-square" alt="Release v1.3.0" /></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/Code-Apache_2.0-3b82f6?style=flat-square" alt="Apache-2.0" /></a>
   <a href="./LICENSE-CONTENT"><img src="https://img.shields.io/badge/Roles%20%26%20Docs-CC--BY--4.0-10b981?style=flat-square" alt="CC-BY-4.0" /></a>
   <a href="./llms.txt"><img src="https://img.shields.io/badge/AI%20Index-llms.txt-22d3ee?style=flat-square" alt="llms.txt" /></a>
@@ -43,7 +43,7 @@ flowchart LR
 (<=150 Lines + SHA-256 URN)"]
 ```
 
-- **Current release:** [`v1.2.0`](https://github.com/Sysruna/rolemd/releases/tag/v1.2.0) — 49 artifacts (24 base roles, 4 industries, 3 jurisdictions, 12 operations overlays, 6 disclaimers), dual licence with REUSE/SPDX mapping, shared contracts `0.2.2`, weekly triage, token-budget linter, and [machine-readable `llms.txt`](./llms.txt). (Contract specs below remain pinned to [`v0.2.2`](https://github.com/Sysruna/rolemd/releases/tag/v0.2.2).)
+- **Current release:** [`v1.3.0`](https://github.com/Sysruna/rolemd/releases/tag/v1.3.0) — 49 artifacts (24 base roles across `1-managers`/`2-professionals`/`3-technicians`, 4 industries, 3 jurisdictions, 12 operations overlays — **19/19 overlays at 100/100 lint score** — and 6 disclaimers), dual licence with REUSE/SPDX mapping, shared contracts `0.2.2`, weekly triage, token-budget linter, and [machine-readable `llms.txt`](./llms.txt). (Contract specs below remain pinned to [`v0.2.2`](https://github.com/Sysruna/rolemd/releases/tag/v0.2.2).)
 
 ## Key Design Principles
 

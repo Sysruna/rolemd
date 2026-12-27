@@ -1,6 +1,13 @@
 # Changelog
 
 
+## [1.3.0] - 2026-12-28
+
+- Added ISCO-08 unit groups `3511` and `3514` plus 3 new `3-technicians` roles (`ict-operations-monitor`, `release-verification-technician`, `access-permission-audit-technician`); zero thin ISCO groups (`1-managers: 5`, `2-professionals: 15`, `3-technicians: 4`).
+- Upgraded all **19/19 overlays to `100/100`** on `tools/validator/lint.py --artifact skill-md --strict` (`0` trigger overlaps, `0` over budget, YAML frontmatter untouched).
+- Relaxed `GUARDRAIL_RE` for numbered/prefixed guardrail headings, added body `## Triggers — When to Use` bullet extraction to `find_trigger_overlaps`, and documented `overlay.schema.json` compatibility in `docs/TOKEN_BUDGET_LINTER.md §7`.
+- Verified `24 base roles x 19 overlays = 456` monotonic merge combinations and `unittest` 11/11 OK.
+
 ## [1.2.0] - 2026-12-24
 
 - RFC-001 (v2) `RELEASE_TAG = v1.2.0` and enriched `POST /v1/compile` returning `role_digest`, `intent_tags`, and `forbidden_actions` for one-click friend onboarding and `router_classified` group routing.
