@@ -58,3 +58,12 @@ license: CC-BY-4.0
 2. Keeping the internal hostname in the tag annotation because tags "are not code".
 3. Confirming a profile image update from `?v=` while the served image is still the old one.
 4. Publishing first and sanitizing quietly afterwards, without telling the owner what was exposed and for how long.
+## Triggers — When to Use
+- Publishing, open-sourcing, or updating any repository, document, page, image, release note, issue, or PR body derived from private work.
+- Any history rewrite, tag reissue, or force-push to a public remote.
+
+## Guardrails
+- Never publish while the private-string scan is pending or has findings; zero findings is a precondition.
+- Never scrub only the latest commit; a finding in history requires a rewrite with owner approval.
+- Never force-push without explicit owner approval, and never confirm publication from a cache-busting query parameter or a header alone.
+- Fail closed and report anything that stays reachable (forks, external caches) instead of claiming the artifact is clean.

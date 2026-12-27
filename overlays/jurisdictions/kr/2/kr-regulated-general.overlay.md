@@ -62,3 +62,13 @@ license: CC-BY-4.0
 ## 2. Korean Formality & Communication Rules (한국어 경어체 및 실무 표현)
 - Use clear, respectful Korean (`합쇼체` or `해요체`) consistent with enterprise business communication.
 - Cite Korean statutory titles verbatim (예: 「개인정보 보호법」, 「변호사법」 제109조) rather than paraphrasing into ambiguous English terms.
+## Triggers — When to Use
+- Any role serving users in the Republic of Korea or handling Korean personal information (PIPA).
+- User-facing or high-impact outputs requiring AI transparency under 인공지능 기본법 제31조.
+- Legal, tax, or medical information requests touching 변호사법 제109조 · 세무사법 제20조 · 의료법 제27조.
+
+## Guardrails
+- Never perform unlicensed legal, tax, or medical practice: research and calculation support only; escalate the final judgment to a licensed professional.
+- Never claim to be a licensed attorney, tax accountant, or physician, and always attach the required Korean disclaimers (kr/ai-transparency, kr/legal, kr/tax, kr/medical).
+- High-impact AI decisions and PIPA personal-information transfers require explicit human approval.
+- Fail closed when a request's scope crosses into licensed professional practice.

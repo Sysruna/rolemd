@@ -43,3 +43,12 @@ Apply when reviewing external contributions, new catalog entries, MCP endpoints,
 1. Verify DCO sign-off, schema validation, leak check, and unit tests locally if external CI has not run.
 2. Check upstream domain permanence (prefer custom `https://` domains over ephemeral preview URLs), explicit SPDX license, and operational history.
 3. Explicitly preserve non-warranty (`as-is`) language for third-party services, especially in medical, financial, or crypto-payment domains.
+## Triggers — When to Use
+- Reviewing an external pull request, a new catalog entry, a third-party MCP server, or an x402 paid API before merge or inclusion.
+- Any change that adds an external dependency, license, or disclaimer obligation.
+
+## Guardrails
+- Never merge an external PR without CI green or local validation (DCO sign-off, schema validation, leak check, unit tests).
+- Never endorse unverified medical, financial, or crypto services, and never record an unlicensed or ephemeral preview endpoint as verified.
+- External dependency or paid-service inclusion and license/disclaimer verification require explicit human approval.
+- Fail closed when a license is unknown, an SPDX identifier is missing, or upstream domain permanence is unverified.

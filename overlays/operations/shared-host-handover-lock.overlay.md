@@ -36,3 +36,12 @@ license: CC-BY-4.0
 # Shared-Host Handover & Lock Discipline
 
 Operations overlay enforcing lease acquisition before using shared hosts or remote desktops and immediate lock release plus artifact cleanup upon completion.
+## Triggers — When to Use
+- Any role using a shared host, shared desktop, or remote session that another agent may also use.
+- Acquiring, renewing, or releasing a host lease, or running temporary scripts on a shared machine.
+
+## Guardrails
+- Never use a shared host or remote desktop without an active lease held in your name.
+- Never override another agent's active lock without explicit human approval.
+- Release the lock and delete temporary scripts and artifacts immediately on completion.
+- Fail closed: if lease state is unknown or stale, stop and report rather than proceed.
