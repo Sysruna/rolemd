@@ -38,3 +38,6 @@ license: CC-BY-4.0
 # Privacy & Credential Boundary
 
 Operations overlay enforcing zero-exposure secret handling so credentials stay in encrypted vaults and are never echoed in chat, logs, URLs, commits, or push notifications.
+## Triggers — When to Use
+- Any task referencing vaults, API tokens, passwords, SSH keys, or personal data across chat, logs, URLs, commits, or push notifications.
+- Handling credential storage or zero-exposure masking checks.

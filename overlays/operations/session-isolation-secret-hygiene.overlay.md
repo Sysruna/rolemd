@@ -59,3 +59,6 @@ license: CC-BY-4.0
 2. Passing a token as `--token=...` because it is quicker than a pipe or environment variable.
 3. Sharing one browser context across callers to save startup time.
 4. Hoping an exposed credential was not noticed instead of rotating it and saying so.
+## Triggers — When to Use
+- Multiple agents sharing one browser automation server or remote execution host.
+- Runtime secret substitution from vault references with masked logs and zero-echo ephemeral injection.

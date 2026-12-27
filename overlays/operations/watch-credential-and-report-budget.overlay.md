@@ -58,3 +58,6 @@ license: CC-BY-4.0
 2. Escalating an auth failure by posting the raw error body that contains the rejected token.
 3. Suppressing the failure path by muting the whole notification channel.
 4. Rotating a credential silently inside an unattended round.
+## Triggers — When to Use
+- Long-running unattended watch cycles requiring credential fallback chains with distinct exit codes.
+- Separating quiet empty-round logs from user-facing alerts promoted only for decisions or irreversible requests.

@@ -69,3 +69,7 @@ In order of preference:
 4. **Drop a redundant operations overlay** whose rules the base already states in different words.
 
 What must not be done: deleting an injected disclaimer, shortening a `forbid` entry, or moving a `hitl_gate` out of the frontmatter to save lines. Those are the lines the budget exists to protect; if the budget cannot be met without touching them, the bundle composition is wrong (too many overlays), not the guardrail.
+
+## 7. Overlay trigger guidance (`overlay.schema.json` compatibility)
+
+`spec/v1/overlay.schema.json` sets `additionalProperties: false`, so overlays must **not** add a `triggers:` key in YAML frontmatter. Instead, put trigger guidance under a Markdown body section titled `## Triggers — When to Use` using concise bullet points. `tools/validator/lint.py` recognizes both frontmatter `triggers:` (for `SKILL.md` / draft artifacts) and `## Triggers — When to Use` bullets when scoring readiness and checking trigger overlaps.

@@ -61,3 +61,6 @@ license: CC-BY-4.0
 2. Leaving an ordering-portal session open so the next person inherits an authenticated browser.
 3. Reporting a recommended order as "the order placed today", or rounding it to match a supplier minimum without saying so.
 4. Treating a POS screenshot as financial truth when the counted cash and the back-office total disagree.
+## Triggers — When to Use
+- Retail store operations reading POS sales, inventory stock, or supplier ordering portals (ISIC Rev. 5 Section G, division 47).
+- Tasks syncing operational retail tables or preparing supplier purchase orders and payments.

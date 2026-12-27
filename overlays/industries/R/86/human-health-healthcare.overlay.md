@@ -46,3 +46,6 @@ license: CC-BY-4.0
 - Apply strict minimum-necessary access and encryption-at-rest/in-transit for all Protected Health Information (PHI).
 - Never deploy autonomous clinical diagnosis, dosing, or triage without licensed clinician sign-off.
 - Preserve immutable audit trails for every access to patient records or clinical decision-support outputs.
+## Triggers — When to Use
+- Healthcare, clinical triage, EHR export, or patient-facing medical workflows (ISIC Rev. 5 Section R, division 86).
+- Any task accessing protected health information (PHI) or clinical safety alerts.

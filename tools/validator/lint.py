@@ -63,12 +63,29 @@ def split_frontmatter(text: str) -> tuple[dict[str, str], str, int]:
     return meta, body, fm_lines
 
 
-def _extract_triggers(meta: dict[str, str]) -> list[str]:
+BODY_TRIGGER_HEADING_RE = re.compile(r"(?im)^#+\s*(?:\d+[.)]\s*)?(?:triggers?|when\s+to\s+use|발동|사용\s*시점)\b.*$")
+
+
+def _extract_triggers(meta: dict[str, str], body: str = "") -> list[str]:
     raw = meta.get("triggers", "")
-    if not raw:
+    if raw:
+        inner = raw.strip("[] ")
+        return [t.strip().strip('"').strip("'").lower() for t in inner.split(",") if t.strip()]
+    # Fallback for overlay.schema.json (additionalProperties: false): extract bullet lead phrases under ## Triggers
+    m = BODY_TRIGGER_HEADING_RE.search(body or "")
+    if not m:
         return []
-    inner = raw.strip("[] ")
-    return [t.strip().strip('"').strip("'").lower() for t in inner.split(",") if t.strip()]
+    tail = (body or "")[m.end():].splitlines()
+    out: list[str] = []
+    for line in tail:
+        s = line.strip()
+        if s.startswith("#"):
+            break
+        if s.startswith(("- ", "* ")):
+            phrase = re.split(r"[:;(—–]|\.(?:\s|$)", s[2:].strip(), maxsplit=1)[0].strip().lower()
+            if 3 <= len(phrase) <= 100:
+                out.append(phrase)
+    return out
 
 
 def lint_text(
@@ -103,7 +120,7 @@ def lint_text(
     else:
         warnings.append("Missing description/summary in frontmatter")
 
-    triggers = _extract_triggers(meta)
+    triggers = _extract_triggers(meta, body)
     if triggers or TRIGGER_SECTION_RE.search(norm):
         score += 20
     else:

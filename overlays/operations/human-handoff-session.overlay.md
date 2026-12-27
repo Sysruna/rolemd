@@ -43,3 +43,6 @@ Apply when an autonomous agent encounters human-only verification gates (2FA, OT
 1. Pause automated retries immediately upon detecting a CAPTCHA, anti-bot challenge, or 2FA prompt.
 2. Hand control to the human owner with a single concise reason and non-sensitive context (never paste raw codes or tokens).
 3. After completion or cancellation, clean up ephemeral files, test records, and temporary sessions.
+## Triggers — When to Use
+- Workflows pausing for human takeover during OTP, 2FA, CAPTCHA, or sensitive approval prompts.
+- Post-takeover session cleanup and test-artifact removal.

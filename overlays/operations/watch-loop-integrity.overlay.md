@@ -59,3 +59,6 @@ license: CC-BY-4.0
 2. Marking an item as read because the request timed out rather than because it was actually read.
 3. Stopping the schedule after an authentication error instead of recording the failure and letting the next round run.
 4. Deleting a duplicate answer instead of correcting it on the thread.
+## Triggers — When to Use
+- Unattended polling loops coordinating overlapping schedules, webhooks, and watchdogs against a remote inbox.
+- Distinguishing silence, read failures, and partial reads while keeping the remote server as single source of truth.

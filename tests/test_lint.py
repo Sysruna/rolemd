@@ -72,6 +72,26 @@ triggers: [compliance]
             self.assertEqual(r.score, 100, heading)
             self.assertEqual(r.warnings, [], heading)
 
+    def test_body_trigger_bullets_are_checked_for_overlaps(self):
+        doc = """---
+name: body-trig
+description: Overlay using body trigger heading instead of frontmatter key.
+---
+
+# Body Trig
+
+## Triggers — When to Use
+- Shared remote desktop control: observe screen before typing.
+
+## Guardrails
+- Never close windows owned by another session.
+"""
+        r1 = lint_text(doc, path="ov1.md", artifact="skill-md", strict=True)
+        r2 = lint_text(doc, path="ov2.md", artifact="skill-md", strict=True)
+        self.assertEqual(r1.score, 100)
+        ov = find_trigger_overlaps([r1, r2])
+        self.assertIn("shared remote desktop control", ov)
+
     def test_heading_without_guardrail_keyword_still_warns(self):
         doc = """---
 name: plain-doc

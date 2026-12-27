@@ -55,3 +55,6 @@ license: CC-BY-4.0
 2. Blanking the result text because a structured block "exists".
 3. Declaring success from a demo with one hand-written item.
 4. Silently truncating without saying how many items were left out.
+## Triggers — When to Use
+- Agent responses or audit lists rendered inside a web/mobile UI with gateway payload size limits.
+- Choosing between structured UI cards, lazy single-item reads, and plain-text fallbacks.

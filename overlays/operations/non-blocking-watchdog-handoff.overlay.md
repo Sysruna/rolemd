@@ -57,3 +57,6 @@ license: CC-BY-4.0
 2. Retrying a target that the dead unit still holds, producing two sessions on one screen.
 3. A handoff message that says "continue the migration" with no boundary and no evidence of where it stopped.
 4. Reporting a cycle as complete because the unit was dispatched, not because the work finished.
+## Triggers — When to Use
+- Periodic or scheduled agent cycles where a task may run longer than a single watchdog tick.
+- Handing off unbounded work to a background unit with explicit done-conditions and orphan-lease recovery.

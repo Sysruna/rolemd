@@ -58,3 +58,6 @@ license: CC-BY-4.0
 2. Closing a dozen browser tabs "because they were probably stale".
 3. Holding the lease while waiting on a human decision for an hour.
 4. Reporting the shared desktop as free because the lock API answered `unlocked`.
+## Triggers — When to Use
+- Controlling shared remote desktops, GUI windows, or shared interactive terminals where another session may have open work.
+- Performing screen observation before typing or restoring owned desktop state.

@@ -58,3 +58,6 @@ license: CC-BY-4.0
 2. Replying "done" before the work started, to make the dashboard look current.
 3. Treating a group announcement as a personal task list and answering it point by point in the main channel.
 4. Closing a shared acknowledgement so the sender sees "read" but no human ever saw it.
+## Triggers — When to Use
+- Agents receiving tasks across multiple channels simultaneously (group alias, personal inbox, shared room).
+- Posting start acknowledgements, progress updates, or final answers back to the originating thread.

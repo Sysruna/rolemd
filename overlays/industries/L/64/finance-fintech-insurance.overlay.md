@@ -46,3 +46,6 @@ license: CC-BY-4.0
 - Enforce double-entry accounting invariants and idempotency keys on every ledger or payment flow.
 - Never log raw cardholder data (PAN/CVV), account credentials, or unmasked government IDs.
 - Require human pre-approval for any change touching fund settlement, credit underwriting, or AML/KYC thresholds.
+## Triggers — When to Use
+- Banking, fintech, payment-rail, ledger, credit-scoring, or insurance workflows (ISIC Rev. 5 Section L, division 64).
+- Operations governed by PCI-DSS, AML/KYC controls, or immutable financial audit trails.

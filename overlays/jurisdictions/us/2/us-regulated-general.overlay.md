@@ -50,3 +50,6 @@ license: CC-BY-4.0
 - **State-Level Licensing**: Legal, medical, and CPA licensure is governed at the state level. Always flag state-by-state variance and avoid Unauthorized Practice of Law (UPL) or unlicensed clinical/tax representation.
 - **Consumer Protection (FTC Act Sec. 5)**: Do not fabricate testimonials, hide AI identity when material, or make unsubstantiated performance claims.
 - **Employment Fairness**: Never automate adverse hiring or termination actions without human review and bias-audit compliance.
+## Triggers — When to Use
+- US-facing legal, tax/CPA, medical, employment, or advertising claims workflows subject to UPL, HIPAA, FTC Act Section 5, or EEOC AI rules.
+- State-specific filings or US-regulated professional advice requests.
