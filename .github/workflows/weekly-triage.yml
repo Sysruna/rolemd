@@ -1,0 +1,40 @@
+name: Weekly role & overlay triage report
+
+on:
+  schedule:
+    - cron: "30 0 * * 1" # Mondays 09:30 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Generate rolemd triage report
+        run: |
+          python3 tools/validator/triage.py --root . --out-md rolemd-triage.md --out-json rolemd-triage.json
+      - name: Upload triage artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: rolemd-weekly-triage
+          path: |
+            rolemd-triage.md
+            rolemd-triage.json
+      - name: Update pinned triage issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="[triage] weekly role/overlay classification & lint report"
+          NUM="$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')"
+          if [ -n "$NUM" ]; then
+            gh issue edit "$NUM" --body-file rolemd-triage.md
+          else
+            gh issue create --title "$TITLE" --body-file rolemd-triage.md
+          fi
