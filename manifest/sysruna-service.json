@@ -1,0 +1,19 @@
+{
+  "name": "rolemd",
+  "service_urn": "urn:x-sysruna:adapter:sysruna/rolemd@1.3.0",
+  "version": "1.3.0",
+  "contracts_version": "0.2.2",
+  "status": "public",
+  "layer": "governance",
+  "repository": "https://github.com/Sysruna/rolemd",
+  "homepage": "https://www.sysruna.com/oss/rolemd",
+  "license": "Apache-2.0",
+  "summary": "Portable ROLE.md job & guardrail specification (ISCO-08 / ISIC Rev. 5) with monotonic compiler and SKILL.md export.",
+  "interfaces": [
+    "spec",
+    "cli"
+  ],
+  "authModes": [
+    "none"
+  ]
+}
