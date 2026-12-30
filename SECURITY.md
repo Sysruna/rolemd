@@ -1,5 +1,7 @@
 # Security Policy
 
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/Sysruna/rolemd/badge)](https://securityscorecards.dev/viewer/?uri=github.com/Sysruna/rolemd)
+
 ## Threat Model (Post-ClawHavoc Supply Chain Defense)
 
 Because `ROLE.md` files are loaded into LLM agent contexts, malicious Markdown can act as an indirect prompt injection or data-exfiltration vector. Accordingly, `rolemd` enforces strict deterministic hygiene rules on every pull request:
